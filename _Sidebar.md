@@ -17,6 +17,8 @@
 ### Receiver Enhancements
 
 - [Controlled Frame Generation and Synchronization Reliability](Controlled-Frame-Generation-and-Synchronization-Reliability)
+  - [Implementation](Frame-Generation-and-Synchronization-Implementation)
+  - [Experimental Results](Frame-Generation-and-Synchronization-Results)
 - [Channel Equalization Performance](Channel-Equalization-Performance)
 - [Adaptive Frame Length Processing](Adaptive-Frame-Length-Processing)
 - [Runtime Equalizer Selection](Runtime-Equalizer-Selection)

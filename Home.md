@@ -1,42 +1,42 @@
 
-# IEEE 802.11 OFDM Receiver
+# Recetor OFDM IEEE 802.11
 
-### GNU Radio and ADALM-Pluto
+### GNU Radio e ADALM-Pluto
 
-## Overview
+## Enquadramento
 
-This wiki documents the development, implementation and experimental evaluation of an IEEE 802.11 OFDM receiver using GNU Radio and ADALM-Pluto.
+Esta Wiki documenta o desenvolvimento, a implementação e a avaliação experimental de um recetor OFDM IEEE 802.11, utilizando GNU Radio e ADALM-Pluto.
 
-## 1. Receiver Development
+## 1. Desenvolvimento do Recetor
 
-Progressive development of the IEEE 802.11 OFDM receiver throughout eight weekly stages.
+Desenvolvimento progressivo do recetor OFDM IEEE 802.11 ao longo de oito semanas.
 
-- [Week 1 - Frame Detection and Autocorrelation](Week-1---Frame-Detection)
-- [Week 2 - Short Preamble Synchronization](Week-2)
-- [Week 3 - Long Preamble Synchronization](Week-3)
-- [Week 4 - OFDM Demodulation and FFT](Week-4)
-- [Week 5 - Channel Equalization](Week-5)
-- [Week 6 - SIGNAL Field Processing](Week-6)
-- [Week 7 - MAC Frame Decoding](Week-7)
-- [Week 8 - ADALM-Pluto Interoperability](Week-8)
+- [Semana 1 - Deteção de tramas e autocorrelação](Week-1---Frame-Detection)
+- [Semana 2 - Sincronização do preâmbulo curto](Week-2)
+- [Semana 3 - Sincronização do preâmbulo longo](Week-3)
+- [Semana 4 - Desmodulação OFDM e FFT](Week-4)
+- [Semana 5 - Equalização do canal](Week-5)
+- [Semana 6 - Processamento do campo SIGNAL](Week-6)
+- [Semana 7 - Descodificação de tramas MAC](Week-7)
+- [Semana 8 - Interoperabilidade com o ADALM-Pluto](Week-8)
 
-## 2. Receiver Enhancements
+## 2. Melhoramentos do Recetor
 
-Implementation and experimental evaluation of improvements to the original receiver.
+Implementação e avaliação experimental de melhoramentos ao recetor original.
 
-- [Controlled Frame Generation and Synchronization Reliability](Controlled-Frame-Generation-and-Synchronization-Reliability)
-- [Channel Equalization Performance](Channel-Equalization-Performance)
-- [Adaptive Frame Length Processing](Adaptive-Frame-Length-Processing)
-- [Runtime Equalizer Selection](Runtime-Equalizer-Selection)
+- [Geração controlada de tramas e melhoria da sincronização](Controlled-Frame-Generation-and-Synchronization-Reliability)
+- [Avaliação do desempenho dos equalizadores](Channel-Equalization-Performance)
+- [Adaptação do limite de encaminhamento de amostras](Adaptive-Frame-Length-Processing)
+- [Seleção do equalizador durante a execução](Runtime-Equalizer-Selection)
 
-## 3. Final Receiver
+## 3. Recetor Final
 
-- [Final Receiver - Implementation and Validation](Final-Receiver)
+- [Recetor final - Implementação e validação experimental](Final-Receiver)
 
-## 4. References
+## 4. Referências
 
-- [References](References)
+- [Referências bibliográficas](References)
 
-## Project Repository
+## Repositório do Projeto
 
 [SDR-project](https://github.com/Mariapeixoto12/SDR-project)

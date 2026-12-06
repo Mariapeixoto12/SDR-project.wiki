@@ -11,7 +11,7 @@ Pretendemos validar o funcionamento do recetor após esta alteração e analisar
 | Equalizador | STA |
 | Sync Length / Delay | 240 amostras |
 | Tramas MAC válidas | 1196 |
-| Tempo até à última trama | 37,812 s |
+| Tempo até à última trama registada | 37,812 s |
 | SNR médio | 23,11 dB |
 | SNR mínimo | 2,80 dB |
 | SNR máximo | 39,88 dB |
@@ -53,13 +53,15 @@ Importa referir que estes valores correspondem ao desvio de frequência estimado
 
 ![Tramas válidas acumuladas](https://raw.githubusercontent.com/Mariapeixoto12/SDR-project/main/final_version/results/plots/receiver_STA_20261206_213510_267249/cumulative_frames.png)
 
-Através deste gráfico, verificámos que a receção não ocorreu de forma uniforme ao longo do tempo.
+Através deste gráfico, verificámos que a contabilização das tramas válidas não ocorreu de forma uniforme ao longo do tempo.
 
 Nos últimos 2,812 segundos do registo, foram contabilizadas 618 tramas, correspondentes a aproximadamente 51,7% do total.
 
 Este comportamento pode estar associado à variação do tráfego Wi-Fi presente no canal e às limitações na aquisição e no processamento das amostras.
 
-Como não controlámos o número de tramas transmitidas, o declive deste gráfico representa a taxa de descodificação de tramas válidas e não o PDR.
+Os instantes registados correspondem ao processamento das mensagens pelo MAC Frame Counter e não necessariamente aos instantes exatos de receção das tramas pelo ar.
+
+Como não controlámos o número de tramas transmitidas, o declive deste gráfico representa a taxa de contabilização das tramas descodificadas e não o PDR.
 
 ## 6. Modulações e SNR
 
@@ -86,7 +88,7 @@ No entanto, existe uma sobreposição das distribuições de SNR das diferentes 
 
 Como analisámos apenas as tramas corretamente descodificadas e não controlámos os coding rates nem as condições de transmissão, não podemos determinar através deste teste o SNR mínimo necessário para cada modulação.
 
-Essa avaliação foi realizada separadamente no [estudo do PDR](Packet-Delivery-Ratio).
+A influência do SNR na descodificação das diferentes combinações de modulação e codificação foi avaliada separadamente no [estudo do PDR](Packet-Delivery-Ratio).
 
 ## 7. Análise das tramas MAC
 
@@ -107,13 +109,21 @@ Das 1196 tramas descodificadas, 1192 eram tramas de controlo, correspondentes a 
 
 A predominância de tramas RTS, CTS e Block ACK evidencia a presença de mecanismos de controlo de acesso ao meio e confirmação da receção no tráfego observado.
 
-Conseguimos também confirmar que, após a alteração da sincronização, o recetor continuava a descodificar tramas RTS e CTS, embora não tenhamos verificado se estas pertenciam aos mesmos pares consecutivos.
+Conseguimos também confirmar que, após a alteração da sincronização, o recetor continuava a descodificar tramas RTS e CTS.
+
+Contudo, não verificámos se estas tramas pertenciam aos mesmos pares consecutivos nem medimos a separação temporal entre elas.
+
+Assim, este ensaio constitui uma validação do funcionamento do recetor com sinais reais, mas não uma avaliação quantitativa da descodificação de tramas consecutivas.
+
+Essa avaliação foi realizada separadamente no [estudo de tramas consecutivas](Consecutive-Frame-Detection).
 
 ## 8. Conclusão
 
-Com este teste, conseguimos validar o funcionamento do recetor final após a alteração dos parâmetros de sincronização.
+Com este teste, conseguimos validar o funcionamento do recetor final após a alteração dos parâmetros de sincronização para 240 amostras.
 
 A análise dos resultados permitiu observar a variabilidade do SNR, do CFO e da atividade do canal, bem como confirmar a descodificação de diferentes modulações e a interpretação dos campos do cabeçalho MAC.
+
+Como não conhecemos o número total de tramas transmitidas, não foi possível calcular o PDR nem determinar a influência quantitativa da alteração da sincronização na receção de sinais Wi-Fi reais.
 
 ## Ficheiros
 

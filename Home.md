@@ -1,4 +1,4 @@
-#Recetor OFDM IEEE 802.11
+##Recetor OFDM IEEE 802.11
 
 ### GNU Radio e ADALM-Pluto
 
@@ -38,6 +38,10 @@ Implementação e avaliação experimental de melhoramentos ao recetor original.
   - [Validação da seleção dinâmica do equalizador](Final-Receiver-Equalizer-Validation)
   - [Validação com Wireshark](Final-Receiver-Wireshark)
   - [Avaliação da influência do ganho](Final-Receiver-Gain-Analysis)
+
+## 4. Conclusão
+
+- [Conclusão global do projeto](Project-Conclusions)
 
 ## Repositório do Projeto
 

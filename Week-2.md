@@ -17,4 +17,4 @@ Usámos sempre as mesmas 1 800 amostras da gravação do canal 36, a partir da p
 
 ![Autocorrelação normalizada perto de 1 durante o treino curto no excerto da Week 2](https://raw.githubusercontent.com/Mariapeixoto12/SDR-project/main/prints/week2/correlacao.png)
 
-A passagem de 1,00 para 1,01 bastou para perder a deteção neste excerto. Também a perdemos ao exigir um patamar mais longo, mantendo o limiar em 1,00. A escolha depende tanto da altura como da duração do patamar observado. [Relatório e capturas da consola da Week 2](https://github.com/Mariapeixoto12/SDR-project/blob/main/week2/WEEK2.md)
+A passagem de 1,00 para 1,01 bastou para perder a deteção neste excerto. Também a perdemos ao exigir um patamar mais longo, mantendo o limiar em 1,00. A escolha depende tanto da altura como da duração do patamar observado.

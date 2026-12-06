@@ -101,9 +101,9 @@ Sempre que alteramos o equalizador, as estatísticas são reiniciadas e é criad
 
 ### Ver as tramas no Wireshark
 
-Para a demonstração, acrescentámos um ramo opcional que encaminha as tramas MAC válidas para o Wireshark. No GNU Radio Companion, seleciona-se o bloco **Socket PDU** e prime-se **E** para o ativar. No Wireshark, abre-se a interface **UDP Listener** na porta **5555**, com o tipo de payload **`wlan_withoutfcs`**. Depois inicia-se a captura e executa-se o circuito com **F6**.
+Para observar as tramas no Wireshark, usámos uma ligação temporária à saída do **WiFi Decode MAC**. Numa cópia do circuito final, pode ligar-se essa saída a um **Socket PDU** em modo **UDP Client**, com destino **127.0.0.1:5556**. No Wireshark, abrir **UDP Listener**, indicar a porta **5556** e escolher **wlan_withoutfcs**. O Decode MAC já verificou e retirou o FCS. Iniciar a captura e depois correr o recetor com o Pluto.
 
-Testámos este ramo do recetor final com uma gravação de 20 tramas 64-QAM. Recebemos 20 datagramas com números de sequência de 0 a 19. Num ensaio separado, com a variante da Week 8 ligada ao Pluto, chegaram 2 976 tramas de controlo do nosso ponto de acesso ao Wireshark. [Ensaio com o Pluto e captura do Wireshark](https://github.com/Mariapeixoto12/SDR-project/tree/main/week8/comparacao)
+Esta ligação transporta tramas já descodificadas. A aquisição, a sincronização, a FFT e a equalização foram as da versão final. [Medição pelo ar](Final-Receiver-Results#receção-em-direto-no-wireshark)
 
 ## 6. Geração dos resultados e gráficos
 

@@ -163,3 +163,19 @@ Apesar das limitações associadas à aquisição das amostras, consideramos que
 ---
 
 [Consultar a implementação do recetor final](https://github.com/Mariapeixoto12/SDR-project/wiki/Final-Receiver-Implementation)
+
+## Receção em direto no Wireshark
+
+Ligámos o Pluto por USB e usámos o **recetor final** no canal 6 (2437 MHz), com **20 MS/s configurados**, ganho automático Slow Attack e equalizador STA. Para fazer a captura, acrescentámos temporariamente uma saída UDP depois do WiFi Decode MAC. O UDP Listener foi capturado com o TShark, a versão de linha de comandos do Wireshark.
+
+| Medição | Resultado |
+|---|---:|
+| Tempo de execução do recetor | 20,03 s |
+| Tramas com CRC válido no GNU Radio | 910 |
+| Tramas IEEE 802.11 na captura | 910 |
+| Tramas de controlo | 820 |
+| Tramas de dados do subtipo Null | 81 |
+| Tramas de gestão | 9 |
+| SNR médio estimado pelo recetor | 24,21 dB |
+
+O Wireshark recebeu as 910 tramas que o recetor validou durante o ensaio. A contagem por tipo também coincide nos dois registos. O Pluto assinalou overflows durante a aquisição, pelo que os 20 MS/s são a configuração pedida ao dispositivo. O total de tramas transmitidas pelo ar era desconhecido. [Contagem por subtipo exportada da captura](https://github.com/Mariapeixoto12/SDR-project/blob/main/final_version/results/wireshark_ao_vivo.csv) · [Configuração do ensaio](Final-Receiver-Implementation#ver-as-tramas-no-wireshark)

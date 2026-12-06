@@ -18,4 +18,4 @@ Usámos as mesmas 1 800 amostras da Week 2, com `NWin = 48`, limiar 1,0 e Min Pl
 
 Nos três casos lemos `wifi_start = 0.00201026` no Sync Short e `0.00268413` no Sync Long. Os valores da etiqueta são expressos em radianos por amostra. A etiqueta do Sync Long inclui a estimativa anterior e o ajuste feito pelo próprio bloco.
 
-Os dois ficheiros que comparámos continham ambos **758 amostras complexas**. Ao alinhar as magnitudes, obtivemos uma correlação de aproximadamente **0,94** na zona comum. Ou seja, a consola mostrou as mesmas etiquetas, mas mudar o Delay alterou as amostras encaminhadas. [Registo da comparação](https://github.com/Mariapeixoto12/SDR-project/blob/main/week3/WEEK3.md)
+Os dois ficheiros que comparámos continham ambos **758 amostras complexas**. Ao alinhar as magnitudes, obtivemos uma correlação de aproximadamente **0,94** na zona comum. Ou seja, a consola mostrou as mesmas etiquetas, mas mudar o Delay alterou as amostras encaminhadas.

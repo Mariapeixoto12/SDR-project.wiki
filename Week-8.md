@@ -18,3 +18,8 @@ Otimização do processamento do sinal, recolha automática de estatísticas, ex
 
 - [Documentação](Week-8-Optimized-Receiver)
 - [Código-fonte](https://github.com/Mariapeixoto12/SDR-project/tree/main/week8/optimized)
+
+### 3. Comparação com a versão final
+
+- [Comparação com a gravação da Week 5](Week-8-Receiver-Comparison)
+- [Recetor final e resultados pelo ar](Final-Receiver-Results)

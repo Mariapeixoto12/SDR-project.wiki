@@ -1,198 +1,198 @@
-
 ## 1. Receção de sinais Wi-Fi reais
 
-Para validar a versão final do recetor, realizámos testes de receção de sinais Wi-Fi reais através do ADALM-Pluto.
+Para validar o funcionamento do recetor, realizámos testes de receção de sinais Wi-Fi reais através do ADALM-Pluto.
 
-Inicialmente, utilizámos o equalizador STA, com uma frequência central de 2.412 GHz, correspondente ao canal 1.
-
-Durante a execução, obtivemos os seguintes resultados:
+Inicialmente, utilizámos o equalizador STA, com uma frequência central de 2,412 GHz, correspondente ao canal 1.
 
 | Parâmetro | Primeiro registo | Segundo registo |
 |---|---:|---:|
-| Tempo decorrido (s) | 5.27 | 10.39 |
+| Tempo decorrido (s) | 5,27 | 10,39 |
 | Tramas MAC válidas | 183 | 295 |
-| Tramas/s | 34.75 | 28.39 |
-| SNR médio (dB) | 24.37 | 24.27 |
-| CFO médio (Hz) | -3958.96 | -3779.82 |
-| CFO absoluto médio (Hz) | 3958.96 | 3779.82 |
+| Tramas/s | 34,75 | 28,39 |
+| SNR médio (dB) | 24,37 | 24,27 |
+| CFO médio (Hz) | -3958,96 | -3779,82 |
 
-Estes valores correspondem a dois registos acumulados da mesma execução e não a dois testes independentes.
+Estes valores correspondem a dois registos acumulados da mesma execução.
 
 ![Estatísticas do recetor com STA](https://raw.githubusercontent.com/Mariapeixoto12/SDR-project/main/prints/final_version/pluto_receiver_statistics.png)
 
-*Figura 1 - Estatísticas do recetor durante a receção de sinais Wi-Fi reais com o equalizador STA.*
+No segundo registo, foram descodificadas 171 tramas BPSK, 42 QPSK e 82 16-QAM, verificando-se uma predominância de tramas de controlo.
 
-No segundo registo, obtivemos a seguinte distribuição das tramas descodificadas:
+## 2. Seleção dinâmica do equalizador
 
-| Modulação | Tramas válidas |
+Para validar a seleção do equalizador durante a execução, realizámos um teste no canal 6 (2,437 GHz), alterando o equalizador de STA para LMS.
+
+Confirmámos que a alteração permitia reiniciar as estatísticas e criar um novo ficheiro CSV sem interromper a execução do recetor.
+
+| Parâmetro | Valor |
 |---|---:|
-| BPSK | 171 |
-| QPSK | 42 |
-| 16-QAM | 82 |
-| 64-QAM | 0 |
-| Total | 295 |
+| Equalizador | LMS |
+| Tramas MAC válidas | 8 |
+| Tempo até à última trama (s) | 7,234 |
+| SNR médio (dB) | 23,61 |
+| SNR mínimo (dB) | 15,66 |
+| SNR máximo (dB) | 30,46 |
+| CFO médio (kHz) | 6,01 |
+| CFO absoluto médio (kHz) | 8,15 |
 
-| Tipo de trama MAC | Tramas válidas |
-|---|---:|
-| Control | 293 |
-| Data | 2 |
-| Management | 0 |
-| Outros | 0 |
+![Evolução do SNR](https://raw.githubusercontent.com/Mariapeixoto12/SDR-project/main/final_version/results/plots/receiver_LMS_20261206_155547_120018/snr_evolution.png)
 
-Conseguimos descodificar tramas com diferentes modulações, verificando-se uma predominância de tramas de controlo.
+![Evolução do CFO](https://raw.githubusercontent.com/Mariapeixoto12/SDR-project/main/final_version/results/plots/receiver_LMS_20261206_155547_120018/cfo_evolution.png)
 
-A ausência de tramas 64-QAM neste teste não significa que o recetor não seja capaz de descodificar esta modulação, uma vez que não controlámos as características das tramas transmitidas.
+Neste teste, foram descodificadas duas tramas BPSK e seis tramas 16-QAM, correspondentes a quatro RTS, três ACK e uma QoS Null.
 
-## 2. Validação da versão final
+O objetivo deste teste foi validar a alteração do equalizador durante a execução e não comparar quantitativamente o desempenho do LMS com o STA.
 
-Após a reorganização do projeto, voltámos a testar o recetor, desta vez com uma frequência central de 2.437 GHz, correspondente ao canal 6.
+[Resultados e gráficos do teste com LMS](https://github.com/Mariapeixoto12/SDR-project/tree/main/final_version/results/plots/receiver_LMS_20261206_155547_120018)
 
-Confirmámos também o funcionamento da seleção dinâmica do equalizador, alterando de STA para LMS durante a execução.
+## 3. Validação após a otimização da sincronização
 
-A alteração permitiu iniciar um novo segmento de receção, reiniciar as estatísticas e criar um novo ficheiro CSV, sem interromper a execução do circuito.
+Após o estudo da descodificação de tramas consecutivas, integrámos no recetor final a redução do Sync Length e do Delay de 320 para 240 amostras.
 
-Para a análise dos gráficos, utilizámos o seguinte ficheiro:
-
-[receiver_LMS_20261206_155547_120018.csv](https://github.com/Mariapeixoto12/SDR-project/blob/main/final_version/results/receiver_LMS_20261206_155547_120018.csv)
+Para confirmar o funcionamento do recetor após esta alteração, realizámos um novo teste de receção de tráfego Wi-Fi real com o ADALM-Pluto e o equalizador STA.
 
 ### Estatísticas obtidas
 
 | Parâmetro | Valor |
 |---|---:|
-| Equalizador | LMS |
-| Frequência central | 2.437 GHz |
-| Tramas MAC válidas | 8 |
-| Tempo até à última trama (s) | 7.234 |
-| SNR médio (dB) | 23.61 |
-| SNR mínimo (dB) | 15.66 |
-| SNR máximo (dB) | 30.46 |
-| Desvio-padrão do SNR (dB) | 4.96 |
-| CFO médio (kHz) | 6.01 |
-| CFO absoluto médio (kHz) | 8.15 |
-| Desvio-padrão do CFO (kHz) | 5.98 |
+| Sync Length / Delay | 240 amostras |
+| Equalizador | STA |
+| Tramas MAC válidas | 1196 |
+| Tempo até à última trama (s) | 37,812 |
+| SNR médio (dB) | 23,11 |
+| SNR mínimo (dB) | 2,80 |
+| SNR máximo (dB) | 39,88 |
+| CFO médio (kHz) | -5,75 |
+| CFO absoluto médio (kHz) | 8,61 |
 
-## 3. Análise dos resultados
+### Evolução do SNR e CFO
 
-### Evolução do SNR
+![Evolução do SNR](https://raw.githubusercontent.com/Mariapeixoto12/SDR-project/main/final_version/results/plots/receiver_STA_20261206_213510_267249/snr_evolution.png)
 
-![Evolução do SNR](https://raw.githubusercontent.com/Mariapeixoto12/SDR-project/main/final_version/results/plots/receiver_LMS_20261206_155547_120018/snr_evolution.png)
+![Evolução do CFO](https://raw.githubusercontent.com/Mariapeixoto12/SDR-project/main/final_version/results/plots/receiver_STA_20261206_213510_267249/cfo_evolution.png)
 
-*Figura 2 - Evolução do SNR estimado nas tramas descodificadas.*
+Observámos variações no SNR e no CFO entre as diferentes tramas descodificadas, o que é expectável na receção de tráfego Wi-Fi real.
 
-O SNR apresentou valores entre 15.66 e 30.46 dB, com uma média de 23.61 dB.
-
-Esta variação é expectável na receção de tráfego Wi-Fi real, onde as condições de receção podem variar entre tramas.
-
-### Evolução do CFO
-
-![Evolução do CFO](https://raw.githubusercontent.com/Mariapeixoto12/SDR-project/main/final_version/results/plots/receiver_LMS_20261206_155547_120018/cfo_evolution.png)
-
-*Figura 3 - Evolução do desvio de frequência estimado.*
-
-Durante a receção, obtivemos valores positivos e negativos de CFO, com um valor absoluto médio de aproximadamente 8.15 kHz.
-
-Estes valores correspondem às estimativas do desvio de frequência associadas às tramas descodificadas e não ao erro residual após a correção.
-
-Os gráficos de SNR e CFO representam estimativas individuais para cada trama válida, não correspondendo a medições contínuas do canal.
+Estes valores correspondem a estimativas individuais das tramas válidas. O CFO apresentado corresponde ao desvio de frequência estimado e não ao erro residual após a correção.
 
 ### Número de tramas válidas
 
-![Número acumulado de tramas válidas](https://raw.githubusercontent.com/Mariapeixoto12/SDR-project/main/final_version/results/plots/receiver_LMS_20261206_155547_120018/cumulative_frames.png)
+![Número acumulado de tramas válidas](https://raw.githubusercontent.com/Mariapeixoto12/SDR-project/main/final_version/results/plots/receiver_STA_20261206_213510_267249/cumulative_frames.png)
 
-*Figura 4 - Evolução do número acumulado de tramas MAC válidas.*
-
-Durante este teste, foram descodificadas oito tramas.
-
-Observámos que a receção não ocorreu de forma uniforme ao longo do tempo, o que pode estar associado à variação do tráfego Wi-Fi e às limitações na aquisição das amostras.
+Ao longo da execução, conseguimos descodificar 1196 tramas MAC válidas, confirmando o funcionamento do recetor após a alteração da sincronização.
 
 ### Distribuição das modulações
 
-![Distribuição das modulações](https://raw.githubusercontent.com/Mariapeixoto12/SDR-project/main/final_version/results/plots/receiver_LMS_20261206_155547_120018/modulation_distribution.png)
-
-*Figura 5 - Distribuição das modulações das tramas descodificadas.*
-
 | Modulação | Tramas válidas |
 |---|---:|
-| BPSK | 2 |
-| QPSK | 0 |
-| 16-QAM | 6 |
+| BPSK | 117 |
+| QPSK | 192 |
+| 16-QAM | 887 |
 | 64-QAM | 0 |
+| **Total** | **1196** |
 
-Neste teste, a maioria das tramas descodificadas utilizava modulação 16-QAM.
+![Distribuição das modulações](https://raw.githubusercontent.com/Mariapeixoto12/SDR-project/main/final_version/results/plots/receiver_STA_20261206_213510_267249/modulation_distribution.png)
+
+A maioria das tramas descodificadas utilizava modulação 16-QAM.
+
+A ausência de tramas 64-QAM não implica uma incapacidade do recetor para descodificar esta modulação, uma vez que não controlámos as características do tráfego transmitido.
 
 ### Distribuição das tramas MAC
 
-![Distribuição dos subtipos MAC](https://raw.githubusercontent.com/Mariapeixoto12/SDR-project/main/final_version/results/plots/receiver_LMS_20261206_155547_120018/frame_subtype_distribution.png)
-
-*Figura 6 - Distribuição dos subtipos das tramas MAC descodificadas.*
-
-| Tipo MAC | Subtipo | Tramas válidas |
+| Tipo | Subtipo | Tramas válidas |
 |---|---|---:|
-| Control | RTS | 4 |
-| Control | ACK | 3 |
-| Data | QoS Null | 1 |
+| Control | RTS | 436 |
+| Control | CTS | 362 |
+| Control | Block ACK | 333 |
+| Control | ACK | 58 |
+| Control | CF-End | 3 |
+| Data | Null | 4 |
+| | **Total** | **1196** |
 
-A identificação destes diferentes subtipos permitiu validar não só a descodificação das tramas, mas também a interpretação da informação presente no cabeçalho MAC.
+![Distribuição dos subtipos MAC](https://raw.githubusercontent.com/Mariapeixoto12/SDR-project/main/final_version/results/plots/receiver_STA_20261206_213510_267249/frame_subtype_distribution.png)
 
-## 4. Dados experimentais
+A descodificação de tramas RTS e CTS permitiu confirmar que o recetor continua a identificar ambos os subtipos após a alteração da sincronização, embora este teste não permita determinar se pertencem aos mesmos pares consecutivos.
 
-Os ficheiros CSV e os gráficos gerados durante os testes encontram-se disponíveis em:
+A melhoria quantitativa do PDR foi avaliada separadamente, utilizando sinais controlados.
 
-- [Resultados experimentais](https://github.com/Mariapeixoto12/SDR-project/tree/main/final_version/results)
-- [Gráficos do teste com LMS](https://github.com/Mariapeixoto12/SDR-project/tree/main/final_version/results/plots/receiver_LMS_20261206_155547_120018)
-- [Resumo estatístico](https://github.com/Mariapeixoto12/SDR-project/blob/main/final_version/results/plots/receiver_LMS_20261206_155547_120018/summary.csv)
+- [Estudo de tramas consecutivas](Consecutive-Frame-Detection)
+- [CSV da captura](https://github.com/Mariapeixoto12/SDR-project/blob/main/final_version/results/receiver_STA_20261206_213510_267249.csv)
+- [Gráficos e resumo estatístico](https://github.com/Mariapeixoto12/SDR-project/tree/main/final_version/results/plots/receiver_STA_20261206_213510_267249)
 
-## 5. Limitações
+## 4. Receção em direto no Wireshark
 
-No ensaio pelo ar, o Wireshark recebeu as mesmas 910 tramas que o recetor validou. O Pluto continuou a assinalar overflows durante a aquisição, pelo que a receção pode ter perdido amostras antes de chegar à descodificação. A taxa de processamento medida na comparação das três versões foi obtida com a mesma gravação, lida a partir de ficheiro. [Captura em direto](#receção-em-direto-no-wireshark) · [Comparação dos recetores](Week-8-Receiver-Comparison)
+Para validar a interpretação das tramas MAC através de uma ferramenta externa, estabelecemos temporariamente uma ligação UDP entre a saída do WiFi Decode MAC e o Wireshark.
 
-No ensaio de PDR, usámos um número conhecido de tramas e comparámos LS, LMS, COMB e STA com a mesma gravação e o mesmo ruído. Esses resultados aplicam-se ao canal simulado. Os testes de STA e LMS pelo ar foram feitos com tráfego diferente e com um total de tramas transmitidas desconhecido. Nesses testes, registámos o número de tramas válidas. [Resultados do PDR](Packet-Delivery-Ratio)
+Utilizámos o canal 6, uma taxa de amostragem configurada de 20 MS/s, ganho automático Slow Attack e o equalizador STA.
 
-O SNR e o CFO da consola são estimados a partir das tramas que o recetor conseguiu descodificar. O registo com LMS apresentado nesta página tem oito tramas válidas. As médias desse registo descrevem esse conjunto de oito tramas.
-
-## 6. Conclusão
-
-Com a versão final do recetor, conseguimos receber e descodificar sinais IEEE 802.11 OFDM reais através do ADALM-Pluto, identificar diferentes modulações e interpretar os tipos e subtipos das tramas MAC.
-
-Conseguimos também alterar o algoritmo de equalização durante a execução, guardar separadamente os resultados de cada segmento de receção e automatizar a sua análise através da geração de gráficos e resumos estatísticos.
-
-Apesar das limitações associadas à aquisição das amostras, consideramos que os resultados obtidos permitiram validar o funcionamento da cadeia de receção desenvolvida ao longo do projeto.
-
----
-
-[Consultar a implementação do recetor final](https://github.com/Mariapeixoto12/SDR-project/wiki/Final-Receiver-Implementation)
-
-## Receção em direto no Wireshark
-
-Ligámos o Pluto por USB e usámos o **recetor final** no canal 6 (2437 MHz), com **20 MS/s configurados**, ganho automático Slow Attack e equalizador STA. Para fazer a captura, acrescentámos temporariamente uma saída UDP depois do WiFi Decode MAC. O UDP Listener foi capturado com o TShark, a versão de linha de comandos do Wireshark.
-
-| Medição | Resultado |
+| Parâmetro | Resultado |
 |---|---:|
-| Tempo de execução do recetor | 20,03 s |
-| Tramas com CRC válido no GNU Radio | 910 |
-| Tramas IEEE 802.11 na captura | 910 |
+| Tempo de execução (s) | 20,03 |
+| Tramas válidas no GNU Radio | 910 |
+| Tramas recebidas no Wireshark | 910 |
 | Tramas de controlo | 820 |
-| Tramas de dados do subtipo Null | 81 |
+| Tramas de dados (Null) | 81 |
 | Tramas de gestão | 9 |
-| SNR médio estimado pelo recetor | 24,21 dB |
+| SNR médio (dB) | 24,21 |
 
-O Wireshark recebeu as 910 tramas que o recetor validou durante o ensaio. A contagem por tipo também coincide nos dois registos. O Pluto assinalou overflows durante a aquisição, pelo que os 20 MS/s são a configuração pedida ao dispositivo. O total de tramas transmitidas pelo ar era desconhecido. [Contagem por subtipo exportada da captura](https://github.com/Mariapeixoto12/SDR-project/blob/main/final_version/results/wireshark_ao_vivo.csv) · [Configuração do ensaio](Final-Receiver-Implementation#ver-as-tramas-no-wireshark)
+Verificámos que o Wireshark recebeu as 910 tramas validadas pelo recetor, coincidindo também a distribuição dos tipos de trama.
 
-Numa repetição da demonstração, o recetor validou **1 032 tramas** em cerca de **12 segundos**. O print abaixo é da hierarquia de protocolos do Wireshark ao abrir a captura guardada dessa corrida.
+Numa repetição da demonstração, conseguimos descodificar 1032 tramas em aproximadamente 12 segundos.
 
-![Wireshark com 1032 tramas IEEE 802.11 na captura da demonstração](https://raw.githubusercontent.com/Mariapeixoto12/SDR-project/main/prints/final_version/wireshark_demo_1032.jpg)
+![Captura de tramas no Wireshark](https://raw.githubusercontent.com/Mariapeixoto12/SDR-project/main/prints/final_version/wireshark_demo_1032.jpg)
 
-## Ensaio de ganho do Pluto
+A concordância entre as contagens permitiu validar o encaminhamento das tramas descodificadas para o Wireshark.
 
-Variámos o ganho no **PlutoSDR Source** da versão final. Fizemos três corridas de 20 segundos com cada configuração, alternando a ordem. Mantivemos o Pluto ligado por USB, o canal 6 (2437 MHz), o equalizador STA e a taxa configurada de 20 MS/s. Durante as medições, enviámos pings de 800 bytes regularmente para o mesmo router. A receção incluiu o restante tráfego presente no canal. Para repetir, seleciona-se **Manual** em **Gain Mode** e indica-se o valor no campo **Manual Gain** do PlutoSDR Source. Para a referência automática, seleciona-se **Slow Attack**.
+- [Resultados da captura](https://github.com/Mariapeixoto12/SDR-project/blob/main/final_version/results/wireshark_ao_vivo.csv)
+- [Configuração do Wireshark](Final-Receiver-Implementation#visualização-das-tramas-no-wireshark)
 
-| Ganho | Mediana de tramas válidas | Mínimo–máximo de tramas | Mediana do SNR médio (dB) | Taxa mediana recebida (MS/s) |
+## 5. Ensaio de ganho do Pluto
+
+Para avaliar a influência do ganho na receção, realizámos três testes de 20 segundos para cada configuração, mantendo o canal 6, o equalizador STA e a taxa de amostragem configurada de 20 MS/s.
+
+Durante os testes, enviámos regularmente pings de 800 bytes para o mesmo router, estando também presente o restante tráfego Wi-Fi do canal.
+
+| Ganho | Mediana de tramas válidas | Mínimo–máximo | Mediana do SNR médio (dB) | Taxa mediana recebida (MS/s) |
 |---|---:|---:|---:|---:|
-| Manual, 20 dB | 804 | 174–2 424 | 19,00 | 4,93 |
-| Manual, 40 dB | 2 174 | 1 532–2 738 | 29,65 | 4,86 |
-| Manual, 60 dB | 1 450 | 631–4 159 | 24,75 | 4,59 |
-| Automático, Slow Attack | 2 134 | 1 606–2 788 | 26,94 | 4,58 |
+| Manual — 20 dB | 804 | 174–2424 | 19,00 | 4,93 |
+| Manual — 40 dB | 2174 | 1532–2738 | 29,65 | 4,86 |
+| Manual — 60 dB | 1450 | 631–4159 | 24,75 | 4,59 |
+| Slow Attack | 2134 | 1606–2788 | 26,94 | 4,58 |
 
-Neste ensaio, **40 dB em modo manual** deram a maior mediana de tramas válidas e de SNR. O número de tramas variou entre corridas e houve avisos de overflow em todos os modos. O SNR foi estimado nas tramas descodificadas e as contagens referem-se ao tráfego observado durante cada corrida. [CSV das 12 corridas](https://github.com/Mariapeixoto12/SDR-project/blob/main/final_version/results/ensaio_ganho_pluto.csv)
+![Resultados do ensaio de ganho](https://raw.githubusercontent.com/Mariapeixoto12/SDR-project/main/prints/final_version/ganho_pluto_resultados.png)
 
-![Tabela dos 12 registos do ensaio de ganho exportada do CSV](https://raw.githubusercontent.com/Mariapeixoto12/SDR-project/main/prints/final_version/ganho_pluto_resultados.png)
+O ganho manual de 40 dB apresentou a maior mediana de tramas válidas e de SNR médio nas condições testadas.
+
+No entanto, tendo em conta a variabilidade dos resultados e das condições de receção, optámos por manter o modo automático Slow Attack como configuração inicial do recetor.
+
+[Resultados dos 12 testes](https://github.com/Mariapeixoto12/SDR-project/blob/main/final_version/results/ensaio_ganho_pluto.csv)
+
+## 6. Limitações da avaliação experimental
+
+Durante os testes com o ADALM-Pluto, continuámos a observar overflows, indicando que nem todas as amostras adquiridas foram processadas pelo recetor.
+
+Como não controlámos o tráfego Wi-Fi transmitido, o número de tramas válidas não permite estabelecer diretamente uma comparação de PDR entre os diferentes testes.
+
+Por esse motivo, realizámos a avaliação quantitativa do PDR e dos parâmetros de sincronização separadamente, utilizando gravações controladas.
+
+- [Packet Delivery Ratio](Packet-Delivery-Ratio)
+- [Consecutive Frame Detection](Consecutive-Frame-Detection)
+
+## 7. Conclusão
+
+Com a versão final do recetor, conseguimos:
+
+- Receber e descodificar sinais IEEE 802.11 OFDM reais através do ADALM-Pluto.
+- Identificar diferentes modulações, tipos e subtipos de tramas MAC.
+- Melhorar a descodificação de tramas consecutivas através da alteração dos parâmetros de sincronização.
+- Alterar o algoritmo de equalização durante a execução.
+- Avaliar a influência do ganho na receção.
+- Visualizar as tramas descodificadas no Wireshark.
+- Automatizar a recolha e análise dos resultados experimentais.
+
+Os testes realizados permitiram validar o funcionamento da cadeia de receção desenvolvida ao longo do projeto e avaliar experimentalmente os melhoramentos introduzidos.
+
+## 8. Ficheiros experimentais
+
+- [Resultados experimentais do recetor final](https://github.com/Mariapeixoto12/SDR-project/tree/main/final_version/results)
+- [Implementação e configuração do recetor final](Final-Receiver-Implementation)

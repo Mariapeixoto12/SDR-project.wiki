@@ -4,21 +4,21 @@ O PDR é a percentagem de tramas enviadas que o recetor consegue recuperar. Se e
 
 ## De onde partimos
 
-Partimos do circuito usado para comparar os equalizadores com ruído. Nesta cópia, o File Source lê uma gravação com um número conhecido de tramas e o **Channel Model** acrescenta ruído calibrado. O contador recebe as tramas à saída do **WiFi Decode MAC**, depois da verificação do CRC. [Circuito de partida](https://github.com/Mariapeixoto12/SDR-project/blob/main/enhancements/equalizer_performance/noise/equalizer_noise_comparison.grc)
+O circuito de partida lê a gravação da Week 5 e usa o **Channel Model** para lhe acrescentar ruído. Na configuração guardada, usa STA, tem **Noise Voltage = 0,60** e abre os gráficos do GNU Radio. Na cópia para o PDR, mantivemos a cadeia de receção e trocámos a entrada por uma gravação com um número conhecido de tramas. Passámos a escolher o **SNR em dB** e acrescentámos a conta do PDR no contador à saída do **WiFi Decode MAC**. [Circuito de partida](https://github.com/Mariapeixoto12/SDR-project/blob/main/enhancements/equalizer_performance/noise/equalizer_noise_comparison.grc)
 
 ## Primeiro ensaio
 
-O [circuito do PDR](https://github.com/Mariapeixoto12/SDR-project/blob/main/enhancements/pdr_analysis/pdr_analysis.grc) lê uma [gravação de 10 tramas 64-QAM](https://github.com/Mariapeixoto12/SDR-project/blob/main/enhancements/pdr_analysis/64qam_referencia.bin) uma vez. Ao carregar em **F6**, o circuito termina no fim do ficheiro e escreve `PDR: 10/10 = 100.0%` na consola com `awgn_on = False`. O [CSV desta execução](https://github.com/Mariapeixoto12/SDR-project/blob/main/enhancements/pdr_analysis/results/controlo_10_tramas.csv) tem uma linha por trama recuperada.
+O controlo usa `64qam_referencia.bin`, uma gravação de dez tramas 64-QAM guardada junto do circuito, em `enhancements/pdr_analysis/`. Com `awgn_on = False`, o Channel Model acrescenta zero ruído. O File Source lê o ficheiro uma vez. Ao correr com **F6**, o circuito termina sozinho e mostra `PDR: 10/10 = 100.0%` na consola. O contador escreve uma linha no CSV por cada trama que passou o CRC, por isso o CSV do controlo tem dez linhas de dados. [Circuito do PDR](https://github.com/Mariapeixoto12/SDR-project/blob/main/enhancements/pdr_analysis/pdr_analysis.grc) · [Gravação do controlo](https://github.com/Mariapeixoto12/SDR-project/blob/main/enhancements/pdr_analysis/64qam_referencia.bin) · [CSV das dez tramas](https://github.com/Mariapeixoto12/SDR-project/blob/main/enhancements/pdr_analysis/results/controlo_10_tramas.csv)
 
 ![Consola do GNU Radio no controlo sem ruído, 10 tramas válidas](https://raw.githubusercontent.com/Mariapeixoto12/SDR-project/main/enhancements/pdr_analysis/results/controlo_consola.png)
 
-Para executar o [Python gerado pelo GNU Radio](https://github.com/Mariapeixoto12/SDR-project/blob/main/enhancements/pdr_analysis/pdr_analysis.py), abrir a pasta do ensaio no Radioconda Prompt e correr `python pdr_analysis.py`. Cada execução mostra a contagem na consola. O gráfico abaixo junta os resultados de várias execuções. Se o CSV aparecer todo na coluna A no Excel, importá-lo em **Dados → De Texto/CSV** e escolher **Vírgula** como separador.
+O GNU Radio Companion gera o `pdr_analysis.py` a partir do circuito quando usamos **F5** ou **F6**. Aproveitámos o bloco Python que já registava as tramas e acrescentámos a conta do PDR. Ao correr o circuito, esse bloco guarda um CSV em `results/` e escreve o PDR na consola. O script à parte `gerar_graficos.py` lê as tabelas com os resultados de várias execuções e desenha os gráficos. [Python gerado pelo GNU Radio](https://github.com/Mariapeixoto12/SDR-project/blob/main/enhancements/pdr_analysis/pdr_analysis.py) · [Script dos gráficos](https://github.com/Mariapeixoto12/SDR-project/blob/main/enhancements/pdr_analysis/gerar_graficos.py)
 
 ## Comparação de modulações
 
 O Controlled Frame Generator gerou gravações de 20 tramas com 100 bytes de payload. A contagem à saída do transmissor OFDM foi confirmada pelas etiquetas `packet_len`. As tramas recebidas foram comparadas com as enviadas e cada uma foi contada uma vez. Sem ruído, chegaram as 20 tramas em todas as modulações. O controlo adicional com 64-QAM e 1500 bytes também deu 20/20. [Circuito do gerador](https://github.com/Mariapeixoto12/SDR-project/blob/main/enhancements/frame_generation_sync/wifi_loopback.grc)
 
-Para ajustar o Channel Model, foi medida a potência do sinal na parte ativa das tramas. A potência do ruído foi calculada pela diferença entre as amostras à saída do canal com e sem ruído. O SNR medido ficou a menos de 0,05 dB do alvo, que é o valor usado no gráfico. O `Mean SNR` da consola é a estimativa interna do recetor a partir das tramas recebidas. Foi usada a semente 42 e o equalizador LS para comparar as modulações.
+Medimos a potência do sinal enquanto havia uma trama. A partir dessa potência, calculámos quanto ruído era preciso acrescentar para cada valor de SNR. Confirmámos o valor comparando o sinal antes e depois de acrescentar ruído. O gráfico usa o SNR que pedimos ao canal. O `Mean SNR` da consola é o valor que o recetor estima a partir das tramas que conseguiu receber. Usámos LS para toda a comparação de modulações.
 
 Nos valores de SNR ensaiados, o primeiro resultado de 20/20 foi a 7 dB em BPSK, 10 dB em QPSK, 16 dB em 16-QAM e 22 dB em 64-QAM. As taxas de codificação usadas estão na legenda. [Dados das medições](https://github.com/Mariapeixoto12/SDR-project/blob/main/enhancements/pdr_analysis/results/pdr_20_tramas.csv)
 
@@ -26,7 +26,7 @@ Nos valores de SNR ensaiados, o primeiro resultado de 20/20 foi a 7 dB em BPSK, 
 
 ## Comparação de equalizadores
 
-Foi repetido o ensaio com a mesma gravação de 64-QAM 2/3 e as mesmas amostras de ruído para cada SNR. A tabela mostra quantas das 20 tramas passaram na verificação de CRC. [Dados das medições](https://github.com/Mariapeixoto12/SDR-project/blob/main/enhancements/pdr_analysis/results/pdr_equalizadores.csv)
+Para cada valor de SNR, corremos a mesma gravação de 20 tramas 64-QAM 2/3 com cada equalizador. Deixámos o campo `Seed` com o valor que vinha no circuito, 42. Esse valor faz o GNU Radio gerar a mesma sequência de ruído quando repetimos o ensaio, para os quatro equalizadores receberem o mesmo sinal com ruído. A tabela mostra quantas das 20 tramas passaram na verificação de CRC. [Dados das medições](https://github.com/Mariapeixoto12/SDR-project/blob/main/enhancements/pdr_analysis/results/pdr_equalizadores.csv)
 
 | SNR alvo | LS | LMS | COMB | STA |
 |---|---:|---:|---:|---:|
@@ -35,7 +35,7 @@ Foi repetido o ensaio com a mesma gravação de 64-QAM 2/3 e as mesmas amostras 
 | 20 dB | 17 | 12 | 20 | 18 |
 | 22 dB | 20 | 18 | 20 | 20 |
 
-O COMB foi o primeiro dos quatro a recuperar as 20 tramas, a 20 dB. Cada ponto usa 20 tramas e uma realização de ruído.
+A 18 dB, fizemos os quatro ensaios. O LS e o LMS deram 0/20, o COMB 12/20 e o STA 11/20. O COMB foi o primeiro a recuperar as 20 tramas, a 20 dB. Testámos 20 tramas com uma sequência de ruído em cada ponto.
 
 As capturas da consola mostram a repetição do ensaio com 64-QAM a 19 dB. Chegaram [7/20 com LS](https://github.com/Mariapeixoto12/SDR-project/blob/main/enhancements/pdr_analysis/results/ls_19db_consola.png) e [18/20 com COMB](https://github.com/Mariapeixoto12/SDR-project/blob/main/enhancements/pdr_analysis/results/comb_19db_consola.png).
 
@@ -52,7 +52,7 @@ As medições comparam uma gravação de 20 tramas e uma realização de ruído 
 ## Repetir o ensaio de 19 dB
 
 1. No **File Source**, selecionar [`signals/64qam_100bytes_20.bin`](https://github.com/Mariapeixoto12/SDR-project/blob/main/enhancements/pdr_analysis/signals/64qam_100bytes_20.bin). Colocar `tramas_enviadas = 20` e `signal_power = 0.986888735`.
-2. Colocar `awgn_on = True` e `snr_db = 19`. Correr com **F6**. Com LS, a consola deu `PDR: 7/20 = 35.0%`.
+2. Colocar `awgn_on = True` e `snr_db = 19`. O Channel Model calcula a amplitude do ruído para esse SNR. Correr com **F6**. Com LS, a consola deu `PDR: 7/20 = 35.0%`.
 3. Para testar COMB, colocar `ieee802_11.COMB` no algoritmo do **WiFi Frame Equalizer** e escrever `"COMB"` no campo **Equalizer** do contador para que o CSV tenha o nome certo. O ensaio deu `PDR: 18/20 = 90.0%`.
 
 Para trocar a modulação, selecionar a gravação correspondente na pasta `signals` e copiar a sua potência. [Gravações e potências](https://github.com/Mariapeixoto12/SDR-project/blob/main/enhancements/pdr_analysis/results/sinais_20_tramas.csv)

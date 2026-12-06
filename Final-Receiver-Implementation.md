@@ -153,16 +153,8 @@ O script gera os seguintes gráficos:
 - [Consecutive Frame Detection](Consecutive-Frame-Detection)
 - [Runtime Equalizer Selection](Runtime-Equalizer-Selection)
 
-## 8. Limitações
 
-Apesar dos melhoramentos introduzidos, continuam a verificar-se algumas limitações:
-
-- Ocorrência de overflows durante a aquisição das amostras com o ADALM-Pluto.
-- Impossibilidade de calcular o PDR durante a receção de tráfego Wi-Fi real, uma vez que o número de tramas transmitidas é desconhecido.
-- Dificuldade na descodificação de tramas consecutivas para intervalos de 5,05 µs, mesmo após a alteração da sincronização.
-- Possibilidade de algumas tramas ainda em processamento serem contabilizadas no segmento seguinte durante a alteração do equalizador.
-
-## 9. Resultados experimentais
+## 8. Resultados experimentais
 
 - [Resultados experimentais do recetor final](Final-Receiver-Results)
 - [Ficheiros CSV e gráficos](https://github.com/Mariapeixoto12/SDR-project/tree/main/final_version/results)

@@ -1,5 +1,4 @@
 
-# Estudo experimental do processamento adaptativo do comprimento das tramas
 
 Neste estudo, desenvolvemos e avaliámos uma implementação alternativa do WiFi Sync Short, com o objetivo de reduzir o número de amostras encaminhadas para os blocos seguintes do recetor.
 

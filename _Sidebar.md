@@ -1,5 +1,5 @@
 
-**[Página inicial](Recetor OFDM IEEE 802.11)**
+**[Página inicial](HOME)**
 
 ### Desenvolvimento do recetor
 

@@ -1,6 +1,4 @@
 
-# Avaliação do desempenho dos equalizadores
-
 ## 1. Objetivo
 
 O objetivo deste melhoramento consistiu em comparar o desempenho dos quatro algoritmos de equalização disponíveis no recetor IEEE 802.11 (LS, LMS, COMB e STA), considerando diferentes condições de canal:

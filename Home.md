@@ -3,8 +3,6 @@
 
 ### GNU Radio e ADALM-Pluto
 
-## Enquadramento
-
 Esta Wiki documenta o desenvolvimento, a implementação e a avaliação experimental de um recetor OFDM IEEE 802.11, utilizando GNU Radio e ADALM-Pluto.
 
 ## 1. Desenvolvimento do Recetor

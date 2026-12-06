@@ -1,4 +1,3 @@
-# Week 8 - Upgraded Receiver
 
 ## Objetivo
 

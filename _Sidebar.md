@@ -44,3 +44,7 @@
     - [Runtime Equalizer Validation](Final-Receiver-Equalizer-Validation)
     - [Wireshark Validation](Final-Receiver-Wireshark)
     - [Pluto Gain Analysis](Final-Receiver-Gain-Analysis)
+
+### Conclusão
+
+- [Project Conclusions](Project-Conclusions)

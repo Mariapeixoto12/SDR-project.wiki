@@ -108,13 +108,6 @@ Os circuitos GNU Radio, os respetivos códigos Python e os ficheiros CSV encontr
 | Fading | [Fading](https://github.com/Mariapeixoto12/SDR-project/tree/main/enhancements/equalizer_performance/fading) |
 | Receção pelo ar | [ADALM-Pluto](https://github.com/Mariapeixoto12/SDR-project/tree/main/enhancements/equalizer_performance/pluto) |
 
-Para reproduzir as experiências:
-
-1. Abrir o respetivo ficheiro GRC no GNU Radio.
-2. Confirmar o caminho da gravação no bloco File Source, quando aplicável.
-3. Configurar os parâmetros do canal.
-4. Selecionar o algoritmo de equalização no WiFi Frame Equalizer.
-5. Gerar o código Python (F5) e executar o circuito (F6).
 
 Os resultados são guardados automaticamente em ficheiros CSV nas respetivas pastas `results`.
 

@@ -1,4 +1,3 @@
-
 ## 1. Validação experimental
 
 Para validar esta funcionalidade, utilizámos o ADALM-Pluto para receber sinais Wi-Fi reais e alterámos o equalizador durante a execução do circuito.
@@ -17,7 +16,8 @@ Durante os testes, alternámos entre os quatro algoritmos de equalização dispo
 | Funcionalidade | Resultado |
 |---|---|
 | Seleção dinâmica do equalizador | Validada com LS, LMS, COMB e STA |
-| Continuidade da receção | Receção de tramas válidas após a alteração |
+| Execução do circuito | Mantida durante a alteração do equalizador |
+| Descodificação MAC | Receção de tramas válidas após a alteração |
 | Estatísticas do recetor | Reiniciadas após cada alteração |
 | Exportação dos resultados | Criação de ficheiros CSV separados |
 
@@ -35,17 +35,24 @@ Desta forma, conseguimos utilizar diferentes equalizadores durante a mesma sess�
 
 ## 3. Discussão dos resultados
 
-Os testes realizados permitiram validar a alteração do equalizador durante a execução do circuito, sem ser necessário interromper a receção.
+Os testes realizados permitiram validar a alteração do equalizador durante a execução do circuito, sem ser necessário parar e reiniciar o recetor.
 
-No entanto, tal como nos testes anteriores com o ADALM-Pluto, não controlámos a quantidade de tráfego Wi-Fi presente no canal e observámos a ocorrência de overflows durante a aquisição das amostras.
+A receção de tramas válidas após a alteração confirmou que a cadeia de receção continuava funcional com o novo equalizador.
+
+Contudo, não avaliámos especificamente a existência de perdas de tramas durante a transição entre algoritmos.
+
+Tal como nos testes anteriores com o ADALM-Pluto, não controlámos a quantidade de tráfego Wi-Fi presente no canal e observámos a ocorrência de overflows durante a aquisição das amostras.
 
 Por este motivo, o número de tramas descodificadas em cada segmento não permite estabelecer uma comparação direta entre os equalizadores nem calcular o PDR.
 
 Existe ainda a possibilidade de algumas tramas que se encontram em processamento no momento da alteração serem contabilizadas no segmento do novo equalizador.
 
-Assim, para comparar quantitativamente o desempenho dos algoritmos, consideramos mais adequados os testes independentes com gravações controladas realizados anteriormente.
+Assim, os ficheiros CSV permitem analisar os diferentes segmentos de receção, mas não garantem uma associação rigorosa de todas as tramas ao equalizador que efetivamente as processou durante a transição.
 
-- [Avaliação do desempenho dos equalizadores](https://github.com/Mariapeixoto12/SDR-project/wiki/Channel-Equalization-Performance)
+Para comparar quantitativamente o desempenho dos algoritmos, consideramos mais adequados os testes independentes com gravações controladas realizados anteriormente.
+
+- [Avaliação do desempenho dos equalizadores](Channel-Equalization-Performance)
+- [PDR em função do SNR](Packet-Delivery-Ratio)
 
 ## 4. Dados experimentais
 
@@ -63,10 +70,15 @@ Com este melhoramento, conseguimos alterar o algoritmo de equalização durante 
 
 Conseguimos também separar automaticamente as estatísticas e os ficheiros CSV sempre que selecionamos um equalizador diferente.
 
+Apesar das limitações associadas à transição entre algoritmos, esta funcionalidade permite utilizar os quatro equalizadores num único circuito e facilita a realização de testes exploratórios.
+
 Ao contrário do mecanismo de processamento adaptativo do comprimento das tramas, considerámos que esta funcionalidade apresenta uma vantagem prática para o recetor, tornando a sua utilização mais flexível.
 
 Por este motivo, optámos por incluir esta funcionalidade na versão final do recetor.
 
 ---
 
-[Consultar a implementação](https://github.com/Mariapeixoto12/SDR-project/wiki/Runtime-Equalizer-Selection-Implementation)
+- [Consultar a implementação](Runtime-Equalizer-Selection-Implementation)
+- [Processamento adaptativo do comprimento das tramas](Adaptive-Frame-Length-Processing)
+- [Implementação do recetor final](Final-Receiver-Implementation)
+- [Validação da seleção dinâmica no recetor final](Final-Receiver-Equalizer-Validation)

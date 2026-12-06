@@ -1,33 +1,22 @@
+A versão final do recetor resulta da integração dos principais melhoramentos desenvolvidos e avaliados experimentalmente ao longo do projeto.
 
-Após a integração dos melhoramentos desenvolvidos ao longo do projeto, realizámos diferentes testes para validar o funcionamento do recetor final com o ADALM-Pluto.
+O recetor permite receber e descodificar sinais IEEE 802.11 OFDM reais através do ADALM-Pluto, desde a aquisição das amostras até à interpretação das tramas MAC.
 
-## Validação experimental
+## Funcionalidades
 
-- [Receção e análise de sinais Wi-Fi reais](Final-Receiver-WiFi-Reception)
-- [Validação da seleção dinâmica do equalizador](Final-Receiver-Equalizer-Validation)
-- [Visualização das tramas no Wireshark](Final-Receiver-Wireshark)
-- [Avaliação da influência do ganho do Pluto](Final-Receiver-Gain-Analysis)
+- Receção de sinais Wi-Fi reais através do ADALM-Pluto.
+- Sincronização temporal e correção do desvio de frequência.
+- Melhoria da descodificação de tramas consecutivas.
+- Seleção do equalizador durante a execução.
+- Descodificação e interpretação das tramas MAC.
+- Monitorização das estatísticas de receção.
+- Exportação dos resultados e geração automática de gráficos.
 
-## Principais resultados
+## Implementação e validação
 
-| Ensaio | Resultado |
-|---|---|
-| Receção de tráfego Wi-Fi real | 1196 tramas válidas |
-| Seleção dinâmica do equalizador | Alteração sem interromper o recetor |
-| Validação com Wireshark | 910 de 910 tramas encaminhadas |
-| Ensaio de ganho | Melhores medianas com ganho manual de 40 dB |
-| Tramas consecutivas | PDR de 5% para 100% aos 10,05 µs |
+- [Implementation and Configuration](Final-Receiver-Implementation)
+- [Experimental Results](Final-Receiver-Results)
 
-## Conclusão
+## Código-fonte
 
-Os testes realizados permitiram validar o funcionamento do recetor final, desde a aquisição das amostras até à descodificação e interpretação das tramas MAC.
-
-Conseguimos também avaliar experimentalmente a influência dos parâmetros de sincronização, dos algoritmos de equalização e do ganho na receção.
-
-Apesar dos overflows observados durante a aquisição, o recetor demonstrou capacidade de receber e descodificar sinais IEEE 802.11 OFDM reais.
-
-A avaliação quantitativa do PDR foi realizada separadamente, utilizando sinais controlados.
-
-## Ficheiros
-
-[Resultados experimentais e gráficos](https://github.com/Mariapeixoto12/SDR-project/tree/main/final_version/results)
+A implementação final do recetor encontra-se disponível na pasta [final_version](https://github.com/Mariapeixoto12/SDR-project/tree/main/final_version) do repositório.

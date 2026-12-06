@@ -33,9 +33,6 @@ Implementação e avaliação experimental de melhoramentos ao recetor original.
 
 - [Recetor final - Implementação e validação experimental](Final-Receiver)
 
-## 4. Referências
-
-- [Referências bibliográficas](References)
 
 ## Repositório do Projeto
 

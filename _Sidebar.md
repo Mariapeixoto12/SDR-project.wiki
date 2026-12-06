@@ -3,7 +3,7 @@
 
 ### Desenvolvimento do recetor
 
-- [Week 1 - Frame Detection and Autocorrelation](Week-1---Frame-Detection)
+- [Week 1 - Frame Detection and Autocorrelation](Week-1-%E2%80%90-Frame-Detection)
 - [Week 2 - Short Preamble Synchronization](Week-2)
 - [Week 3 - Long Preamble Synchronization](Week-3)
 - [Week 4 - OFDM Demodulation and FFT](Week-4)

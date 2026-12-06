@@ -26,7 +26,7 @@ Na versão atual do módulo, a leitura do SIGNAL está integrada no **WiFi Frame
 
 ## Experiência
 
-Preparámos [WEEK6.grc](WEEK6.grc) a partir do circuito da Week 5. O recetor lê a mesma gravação simulada, com o Fast Multiply Const configurado para `1`. Acrescentámos dois Tag Debug à saída do equalizador para observar `encoding` e `frame bytes`.
+Preparámos o circuito a partir do da Week 5. O recetor lê a mesma gravação simulada, com o Fast Multiply Const configurado para `1`. Acrescentámos dois Tag Debug à saída do equalizador para observar `encoding` e `frame bytes`. [WEEK6.grc](https://github.com/Mariapeixoto12/SDR-project/blob/main/week6/WEEK6.grc)
 
 ![Consola do GNU Radio com as etiquetas frame bytes e encoding nas posições 84 e 98](https://raw.githubusercontent.com/Mariapeixoto12/SDR-project/main/prints/week6/signal_tag_debug.png)
 

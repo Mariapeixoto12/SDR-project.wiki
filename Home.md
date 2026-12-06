@@ -11,7 +11,7 @@ Esta Wiki documenta o desenvolvimento, a implementação e a avaliação experim
 
 Desenvolvimento progressivo do recetor OFDM IEEE 802.11 ao longo de oito semanas.
 
-- [Semana 1 - Deteção de tramas e autocorrelação](Week-1---Frame-Detection)
+- [Semana 1 - Deteção de tramas e autocorrelação](Week-1-%E2%80%90-Frame-Detection)
 - [Semana 2 - Sincronização do preâmbulo curto](Week-2)
 - [Semana 3 - Sincronização do preâmbulo longo](Week-3)
 - [Semana 4 - Desmodulação OFDM e FFT](Week-4)

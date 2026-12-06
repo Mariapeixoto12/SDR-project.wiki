@@ -1,9 +1,8 @@
-
 ## 1. Introdução
 
 A versão final do recetor permite receber e descodificar tramas IEEE 802.11 OFDM através do ADALM-Pluto, integrando os principais melhoramentos desenvolvidos ao longo do projeto.
 
-Para além da descodificação das tramas MAC, o recetor permite alterar o equalizador durante a execução, monitorizar as estatísticas de receção e exportar os resultados para ficheiros CSV.
+Para além da descodificação das tramas MAC, permite selecionar o equalizador durante a execução, monitorizar as estatísticas de receção e exportar os resultados para ficheiros CSV.
 
 ## 2. Arquitetura do recetor
 
@@ -15,11 +14,11 @@ Relativamente à implementação inicial, foram introduzidas as seguintes altera
 
 - Normalização simétrica da autocorrelação.
 - Utilização de filtros FIR para o cálculo das somas da autocorrelação e da potência.
+- Redução do Sync Length e do Delay de 320 para 240 amostras, melhorando a descodificação de tramas consecutivas.
 - Seleção dinâmica do algoritmo de equalização.
-- Monitorização das estatísticas de receção.
-- Exportação automática dos resultados.
-- Geração de gráficos através de um script Python.
-- Desativação das visualizações desnecessárias para reduzir a carga de processamento.
+- Monitorização das estatísticas de receção e exportação automática dos resultados.
+- Geração automática de gráficos através de um script Python.
+- Desativação de visualizações desnecessárias para reduzir a carga de processamento.
 
 Optámos por manter o WiFi Sync Short original, uma vez que os resultados obtidos com o mecanismo adaptativo do comprimento das tramas não justificaram a sua integração na versão final.
 
@@ -28,21 +27,23 @@ Optámos por manter o WiFi Sync Short original, uma vez que os resultados obtido
 | Parâmetro | Valor |
 |---|---|
 | Sample Rate | 20 MS/s |
-| Frequência central | 2.437 GHz (canal 6) |
+| Frequência central | 2,437 GHz (canal 6) |
 | RF Bandwidth | 20 MHz |
 | Pluto Buffer Size | 262144 |
 | Gain Mode | Slow Attack |
 | NWin | 48 amostras |
 | Atraso da autocorrelação | 16 amostras |
-| Threshold | 0.8 |
+| Threshold | 0,8 |
 | Minimum Plateau | 16 amostras |
-| Sync Long / Input Delay | 320 amostras |
+| Sync Long / Input Delay | 240 amostras |
 | Equalizador inicial | STA |
 | Intervalo de apresentação das estatísticas | 5 s |
 
-A frequência central deve ser ajustada de acordo com o canal Wi-Fi que pretendemos analisar.
+A frequência central pode ser ajustada de acordo com o canal Wi-Fi que pretendemos analisar.
 
-O STA foi definido como equalizador inicial, mantendo-se a possibilidade de selecionar LS, LMS, COMB ou STA durante a execução.
+Definimos o STA como equalizador inicial, mantendo a possibilidade de selecionar LS, LMS, COMB ou STA durante a execução.
+
+A configuração de 240 amostras foi selecionada com base nos resultados do estudo de tramas consecutivas, no qual obtivemos uma melhoria do PDR de 5% para 100% para um intervalo de 10,05 µs.
 
 ## 4. Ficheiros
 
@@ -99,11 +100,24 @@ A frequência deve ser configurada nos blocos PlutoSDR Source e WiFi Frame Equal
 
 Sempre que alteramos o equalizador, as estatísticas são reiniciadas e é criado um novo ficheiro CSV.
 
-### Ver as tramas no Wireshark
+### Visualização das tramas no Wireshark
 
-Para observar as tramas no Wireshark, usámos uma ligação temporária à saída do **WiFi Decode MAC**. Numa cópia do circuito final, pode ligar-se essa saída a um **Socket PDU** em modo **UDP Client**, com destino **127.0.0.1:5556**. No Wireshark, abrir **UDP Listener**, indicar a porta **5556** e escolher **wlan_withoutfcs**. O Decode MAC já verificou e retirou o FCS. Iniciar a captura e depois correr o recetor com o Pluto.
+Para visualizar as tramas descodificadas no Wireshark, utilizámos uma ligação temporária entre a saída do WiFi Decode MAC e um bloco Socket PDU.
 
-Esta ligação transporta tramas já descodificadas. A aquisição, a sincronização, a FFT e a equalização foram as da versão final. [Medição pelo ar](Final-Receiver-Results#receção-em-direto-no-wireshark)
+Numa cópia do circuito final, configurar:
+
+| Parâmetro | Valor |
+|---|---|
+| Socket Mode | UDP Client |
+| Endereço | 127.0.0.1 |
+| Porta | 5556 |
+| Encapsulamento no Wireshark | wlan_withoutfcs |
+
+No Wireshark, abrir o UDP Listener, configurar a porta e o encapsulamento, iniciar a captura e executar o recetor.
+
+O FCS já foi verificado e retirado pelo WiFi Decode MAC. Esta ligação permite observar as tramas descodificadas sem alterar as etapas de aquisição, sincronização e equalização do recetor.
+
+[Resultados da receção em direto](Final-Receiver-Results#receção-em-direto-no-wireshark)
 
 ## 6. Geração dos resultados e gráficos
 
@@ -113,19 +127,16 @@ A partir da pasta principal do projeto, executar:
 python final_version/analyze_results.py
 ```
 
-Por defeito, é analisado o ficheiro CSV mais recente.
-
-Para analisar um ficheiro específico:
+Por defeito, é analisado o ficheiro CSV mais recente. Para analisar um ficheiro específico:
 
 ```bash
 python final_version/analyze_results.py caminho_do_ficheiro.csv
 ```
 
-O script permite gerar os seguintes gráficos:
+O script gera os seguintes gráficos:
 
 - Evolução do SNR.
-- Evolução do CFO.
-- Evolução do CFO absoluto.
+- Evolução do CFO e do CFO absoluto.
 - Número acumulado de tramas válidas.
 - Distribuição das modulações.
 - Distribuição dos tipos e subtipos MAC.
@@ -133,22 +144,25 @@ O script permite gerar os seguintes gráficos:
 
 É também gerado um ficheiro `summary.csv` com o resumo estatístico dos resultados.
 
-## 7. Melhoramentos desenvolvidos
+## 7. Melhoramentos e estudos desenvolvidos
 
-- [Controlled Frame Generation and Synchronization Reliability](https://github.com/Mariapeixoto12/SDR-project/wiki/Controlled-Frame-Generation-and-Synchronization-Reliability)
-- [Channel Equalization Performance](https://github.com/Mariapeixoto12/SDR-project/wiki/Channel-Equalization-Performance)
-- [Adaptive Frame Length Processing](https://github.com/Mariapeixoto12/SDR-project/wiki/Adaptive-Frame-Length-Processing)
-- [Runtime Equalizer Selection](https://github.com/Mariapeixoto12/SDR-project/wiki/Runtime-Equalizer-Selection)
+- [Controlled Frame Generation and Synchronization Reliability](Controlled-Frame-Generation-and-Synchronization-Reliability)
+- [Channel Equalization Performance](Channel-Equalization-Performance)
+- [Packet Delivery Ratio](Packet-Delivery-Ratio)
+- [Adaptive Frame Length Processing](Adaptive-Frame-Length-Processing)
+- [Consecutive Frame Detection](Consecutive-Frame-Detection)
+- [Runtime Equalizer Selection](Runtime-Equalizer-Selection)
 
 ## 8. Limitações
 
-Apesar de termos conseguido receber e descodificar sinais Wi-Fi reais, continuámos a observar overflows durante a aquisição das amostras.
+Apesar dos melhoramentos introduzidos, continuam a verificar-se algumas limitações:
 
-Como não controlámos o número de tramas transmitidas, não foi possível determinar o PDR nem garantir uma receção contínua sem perda de amostras.
-
-A alteração do equalizador durante a execução também pode fazer com que algumas tramas ainda em processamento sejam contabilizadas no segmento seguinte.
+- Ocorrência de overflows durante a aquisição das amostras com o ADALM-Pluto.
+- Impossibilidade de calcular o PDR durante a receção de tráfego Wi-Fi real, uma vez que o número de tramas transmitidas é desconhecido.
+- Dificuldade na descodificação de tramas consecutivas para intervalos de 5,05 µs, mesmo após a alteração da sincronização.
+- Possibilidade de algumas tramas ainda em processamento serem contabilizadas no segmento seguinte durante a alteração do equalizador.
 
 ## 9. Resultados experimentais
 
-- [Resultados experimentais do recetor final](https://github.com/Mariapeixoto12/SDR-project/wiki/Final-Receiver-Results)
+- [Resultados experimentais do recetor final](Final-Receiver-Results)
 - [Ficheiros CSV e gráficos](https://github.com/Mariapeixoto12/SDR-project/tree/main/final_version/results)

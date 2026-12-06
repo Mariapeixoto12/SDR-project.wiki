@@ -1,5 +1,4 @@
 
-
 ## 1. Motivação
 
 A implementação original do WiFi Sync Short utiliza um limite máximo fixo de encaminhamento de 43 200 amostras.

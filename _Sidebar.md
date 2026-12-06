@@ -1,5 +1,4 @@
-
-**[Página inicial](HOME)**
+**[Página inicial](Home)**
 
 ### Desenvolvimento do recetor
 

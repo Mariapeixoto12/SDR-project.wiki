@@ -29,6 +29,9 @@
 - [Runtime Equalizer Selection](Runtime-Equalizer-Selection)
   - [Implementation](Runtime-Equalizer-Selection-Implementation)
   - [Experimental Results](Runtime-Equalizer-Selection-Results)
+- [Consecutive Frame Detection](Consecutive-Frame-Detection)
+  - [Implementation](Consecutive-Frame-Detection-Implementation)
+  - [Experimental Results](Consecutive-Frame-Detection-Results)
 
 ### Recetor final
 

@@ -1,6 +1,4 @@
 
-# Avaliação do desempenho dos equalizadores - Resultados experimentais
-
 ## 1. Testes preliminares com BPSK
 
 Inicialmente, utilizámos a gravação de referência da Week 5 para comparar o comportamento dos quatro equalizadores em diferentes condições de canal.

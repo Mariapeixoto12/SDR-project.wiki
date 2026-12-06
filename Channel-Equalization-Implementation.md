@@ -1,4 +1,3 @@
-
 ## 1. Objetivo
 
 O objetivo deste melhoramento consistiu em comparar o desempenho dos quatro algoritmos de equalização disponíveis no recetor IEEE 802.11 (LS, LMS, COMB e STA), considerando diferentes condições de canal:
@@ -88,6 +87,8 @@ Registámos também os valores estimados de SNR e CFO como parâmetros complemen
 
 Durante os testes, verificámos que o equalizador COMB apresentava sistematicamente um valor de SNR de 42 dB. Por este motivo, não utilizámos este valor para realizar comparações diretas de SNR entre equalizadores.
 
+Os valores de SNR e CFO registados correspondem às estimativas disponibilizadas pelo recetor para as tramas descodificadas com sucesso. Assim, estes valores não caracterizam necessariamente a totalidade das tramas transmitidas nem constituem medições independentes das condições do canal.
+
 Relativamente à gravação de referência da Week 5, não determinámos de forma independente o número total de tramas transmitidas.
 
 Nos testes com o ADALM-Pluto, também não controlámos o tráfego Wi-Fi existente no canal.
@@ -106,10 +107,10 @@ Os circuitos GNU Radio, os respetivos códigos Python e os ficheiros CSV encontr
 | Fading | [Fading](https://github.com/Mariapeixoto12/SDR-project/tree/main/enhancements/equalizer_performance/fading) |
 | Receção pelo ar | [ADALM-Pluto](https://github.com/Mariapeixoto12/SDR-project/tree/main/enhancements/equalizer_performance/pluto) |
 
-
 Os resultados são guardados automaticamente em ficheiros CSV nas respetivas pastas `results`.
 
 ## 6. Resultados experimentais
 
-- [Consultar os resultados experimentais](https://github.com/Mariapeixoto12/SDR-project/wiki/Channel-Equalization-Experimental-Results)
+- [Consultar os resultados experimentais](Channel-Equalization-Experimental-Results)
 - [Imagens dos ensaios realizados](https://github.com/Mariapeixoto12/SDR-project/tree/main/prints/equalizer_analysis)
+- [Estudo complementar do PDR em função do SNR](Packet-Delivery-Ratio)

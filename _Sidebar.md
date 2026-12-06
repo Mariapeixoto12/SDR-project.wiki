@@ -26,6 +26,8 @@
   - [Implementation](Adaptive-Frame-Length-Implementation)
   - [Experimental Results](Adaptive-Frame-Length-Results)
 - [Runtime Equalizer Selection](Runtime-Equalizer-Selection)
+  - [Implementation](Runtime-Equalizer-Selection-Implementation)
+  - [Experimental Results](Runtime-Equalizer-Selection-Results)
 
 ### Recetor final
 

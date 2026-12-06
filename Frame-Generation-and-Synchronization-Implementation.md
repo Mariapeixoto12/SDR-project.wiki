@@ -1,6 +1,4 @@
 
-# Geração controlada de tramas e melhoria da sincronização
-
 ## 1. Objetivo
 
 O objetivo deste melhoramento consistiu em validar o funcionamento do recetor IEEE 802.11 OFDM utilizando gravações controladas, com um número conhecido de tramas transmitidas e diferentes modulações.

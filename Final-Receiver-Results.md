@@ -144,13 +144,11 @@ Os ficheiros CSV e os gráficos gerados durante os testes encontram-se disponív
 
 ## 5. Limitações
 
-Apesar de termos conseguido receber e descodificar tramas Wi-Fi reais, continuámos a observar overflows durante a aquisição das amostras, não sendo possível garantir uma receção contínua sem perdas.
+No ensaio pelo ar, o Wireshark recebeu as mesmas 910 tramas que o recetor validou. O Pluto continuou a assinalar overflows durante a aquisição, pelo que a receção pode ter perdido amostras antes de chegar à descodificação. A taxa de processamento medida na comparação das três versões foi obtida com a mesma gravação, lida a partir de ficheiro. [Captura em direto](#receção-em-direto-no-wireshark) · [Comparação dos recetores](Week-8-Receiver-Comparison)
 
-Como não controlámos o tráfego Wi-Fi presente no canal, não foi possível determinar o número total de tramas transmitidas e, consequentemente, calcular o PDR.
+No ensaio de PDR, usámos um número conhecido de tramas e comparámos LS, LMS, COMB e STA com a mesma gravação e o mesmo ruído. Esses resultados aplicam-se ao canal simulado. Os testes de STA e LMS pelo ar foram feitos com tráfego diferente e com um total de tramas transmitidas desconhecido. Nesses testes, registámos o número de tramas válidas. [Resultados do PDR](Packet-Delivery-Ratio)
 
-Também não podemos comparar diretamente os resultados obtidos com STA e LMS, uma vez que os testes foram realizados em condições diferentes.
-
-Os valores de SNR e CFO apresentados dizem respeito apenas às tramas descodificadas com sucesso. Para além disso, o número reduzido de tramas no último teste limita a representatividade estatística dos resultados.
+O SNR e o CFO da consola são estimados a partir das tramas que o recetor conseguiu descodificar. O registo com LMS apresentado nesta página tem oito tramas válidas. As médias desse registo descrevem esse conjunto de oito tramas.
 
 ## 6. Conclusão
 

@@ -1,6 +1,4 @@
 
-# Recetor final - Resultados experimentais
-
 ## 1. Receção de sinais Wi-Fi reais
 
 Para validar a versão final do recetor, realizámos testes de receção de sinais Wi-Fi reais através do ADALM-Pluto.

@@ -1,4 +1,3 @@
-
 Após a integração dos melhoramentos, realizámos diferentes testes para validar o funcionamento do recetor final e avaliar o seu comportamento em condições reais de receção.
 
 ## Ensaios realizados
@@ -17,6 +16,16 @@ Após a integração dos melhoramentos, realizámos diferentes testes para valid
 | Validação com Wireshark | Correspondência entre as 910 tramas dos dois registos |
 | Influência do ganho | Melhores medianas com ganho manual de 40 dB |
 | Tramas consecutivas | Aumento do PDR de 5% para 100% aos 10,05 µs, em condições controladas |
+
+## Configuração dos ensaios
+
+Os ensaios foram realizados em diferentes fases do desenvolvimento do recetor final.
+
+A validação com Wireshark foi realizada com um Sync Length e um Delay de 320 amostras, antes da integração do melhoramento relativo às tramas consecutivas.
+
+Após a redução destes parâmetros para 240 amostras, realizámos uma nova validação da receção de sinais Wi-Fi reais, na qual foram descodificadas 1196 tramas MAC válidas.
+
+A configuração atualmente utilizada no recetor final corresponde a 240 amostras. A validação específica com o Wireshark não foi repetida após esta alteração.
 
 ## Conclusão
 

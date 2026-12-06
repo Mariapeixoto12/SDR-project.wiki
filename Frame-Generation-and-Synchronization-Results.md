@@ -1,6 +1,4 @@
 
-# Dimensão e modulação das tramas - Resultados experimentais
-
 ## 1. Configuração experimental
 
 | Parâmetro | Valor |

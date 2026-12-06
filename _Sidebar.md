@@ -38,3 +38,7 @@
 - [Final Receiver](Final-Receiver)
   - [Implementation and Configuration](Final-Receiver-Implementation)
   - [Experimental Results](Final-Receiver-Results)
+    - [Real Wi-Fi Reception](Final-Receiver-WiFi-Reception)
+    - [Runtime Equalizer Validation](Final-Receiver-Equalizer-Validation)
+    - [Wireshark Validation](Final-Receiver-Wireshark)
+    - [Pluto Gain Analysis](Final-Receiver-Gain-Analysis)

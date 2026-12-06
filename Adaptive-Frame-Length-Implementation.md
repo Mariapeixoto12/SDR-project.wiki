@@ -1,5 +1,4 @@
 
-# Estudo experimental do processamento adaptativo do comprimento das tramas
 
 ## 1. Motivação
 

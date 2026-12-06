@@ -97,30 +97,8 @@ Estes resultados justificaram a utilização dos filtros FIR na cadeia de sincro
 
 As gravações geradas foram posteriormente utilizadas nas experiências de multipath, fading e adaptação do comprimento de processamento das tramas.
 
-## 8. Tramas consecutivas
+## 8. Estudos posteriores
 
-Usámos a gravação controlada de 20 tramas em 64-QAM 2/3, com 100 bytes de payload. A gravação tinha 1000 amostras a zero entre tramas. Alterámos apenas o número de zeros entre o fim de uma trama e o início da próxima. O início e o fim da gravação mantiveram amostras a zero.
+As gravações controladas permitiram também investigar o efeito da separação temporal entre tramas consecutivas e avaliar as limitações do mecanismo de sincronização.
 
-Reproduzimos cada sequência no recetor final, com STA e sem acrescentar ruído. Contámos os números de sequência distintos à saída do WiFi Decode MAC, que já verificou o CRC.
-
-| Intervalo em amostras | Intervalo a 20 MS/s | Tramas válidas |
-|---:|---:|---:|
-| 2000 | 100,00 µs | 20/20 |
-| 1000 | 50,00 µs | 20/20 |
-| 500 | 25,00 µs | 20/20 |
-| 320 | 16,00 µs | 20/20 |
-| 300 | 15,00 µs | 20/20 |
-| 280 | 14,00 µs | 20/20 |
-| 240 | 12,00 µs | 1/20 |
-| 200 | 10,00 µs | 1/20 |
-| 160 | 8,00 µs | 1/20 |
-| 80 | 4,00 µs | 1/20 |
-| 40 | 2,00 µs | 1/20 |
-| 20 | 1,00 µs | 1/20 |
-| 10 | 0,50 µs | 1/20 |
-| 5 | 0,25 µs | 1/20 |
-| 0 | 0,00 µs | 1/20 |
-
-O menor intervalo testado com 20/20 tramas foi **280 amostras**. O resultado aplica-se à gravação de 64-QAM testada em condições ideais. [Gravação de partida](https://github.com/Mariapeixoto12/SDR-project/blob/main/enhancements/pdr_analysis/signals/64qam_100bytes_20.bin) · [CSV dos ensaios](https://github.com/Mariapeixoto12/SDR-project/blob/main/enhancements/frame_generation_sync/results/tramas_consecutivas_64qam.csv)
-
-![Tabela dos 15 intervalos testados exportada do CSV](https://raw.githubusercontent.com/Mariapeixoto12/SDR-project/main/prints/frame_size_modulation/tramas_consecutivas_resultados.png)
+Os ensaios e os resultados deste estudo encontram-se documentados em [Consecutive Frame Detection](Consecutive-Frame-Detection).

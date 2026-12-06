@@ -124,3 +124,5 @@ Reproduzimos cada sequência no recetor final, com STA e sem acrescentar ruído.
 | 0 | 0,00 µs | 1/20 |
 
 O menor intervalo testado com 20/20 tramas foi **280 amostras**. O resultado aplica-se à gravação de 64-QAM testada em condições ideais. [Gravação de partida](https://github.com/Mariapeixoto12/SDR-project/blob/main/enhancements/pdr_analysis/signals/64qam_100bytes_20.bin) · [CSV dos ensaios](https://github.com/Mariapeixoto12/SDR-project/blob/main/enhancements/frame_generation_sync/results/tramas_consecutivas_64qam.csv)
+
+![Tabela dos 15 intervalos testados exportada do CSV](https://raw.githubusercontent.com/Mariapeixoto12/SDR-project/main/prints/frame_size_modulation/tramas_consecutivas_resultados.png)

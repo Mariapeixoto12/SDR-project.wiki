@@ -1,6 +1,4 @@
 
-# Seleção dinâmica do equalizador - Resultados experimentais
-
 ## 1. Validação experimental
 
 Para validar esta funcionalidade, utilizámos o ADALM-Pluto para receber sinais Wi-Fi reais e alterámos o equalizador durante a execução do circuito.

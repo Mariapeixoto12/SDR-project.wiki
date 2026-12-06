@@ -1,5 +1,3 @@
-
-
 Neste estudo, desenvolvemos e avaliámos uma implementação alternativa do WiFi Sync Short, com o objetivo de reduzir o número de amostras encaminhadas para os blocos seguintes do recetor.
 
 Apesar dos resultados positivos obtidos em condições controladas, decidimos não integrar este mecanismo na versão final do recetor, uma vez que as vantagens demonstradas não justificaram a substituição da implementação original.

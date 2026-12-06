@@ -22,6 +22,7 @@
 - [Channel Equalization Performance](Channel-Equalization-Performance)
   - [Implementation](Channel-Equalization-Implementation)
   - [Experimental Results](Channel-Equalization-Experimental-Results)
+- [Packet Delivery Ratio (PDR)](https://github.com/Mariapeixoto12/SDR-project/tree/main/enhancements/pdr_analysis)
 - [Adaptive Frame Length Processing - Experimental Study](Adaptive-Frame-Length-Processing)
   - [Implementation](Adaptive-Frame-Length-Implementation)
   - [Experimental Results](Adaptive-Frame-Length-Results)

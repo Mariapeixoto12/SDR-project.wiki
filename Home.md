@@ -26,6 +26,7 @@ Implementação e avaliação experimental de melhoramentos ao recetor original.
 
 - [Geração controlada de tramas e melhoria da sincronização](Controlled-Frame-Generation-and-Synchronization-Reliability)
 - [Avaliação do desempenho dos equalizadores](Channel-Equalization-Performance)
+- [PDR em função do SNR para quatro modulações](https://github.com/Mariapeixoto12/SDR-project/tree/main/enhancements/pdr_analysis)
 - [Adaptação do limite de encaminhamento de amostras](Adaptive-Frame-Length-Processing)
 - [Seleção do equalizador durante a execução](Runtime-Equalizer-Selection)
 

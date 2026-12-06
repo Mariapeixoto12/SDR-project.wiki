@@ -99,6 +99,12 @@ A frequência deve ser configurada nos blocos PlutoSDR Source e WiFi Frame Equal
 
 Sempre que alteramos o equalizador, as estatísticas são reiniciadas e é criado um novo ficheiro CSV.
 
+### Ver as tramas no Wireshark
+
+Para a demonstração, acrescentámos um ramo opcional que encaminha as tramas MAC válidas para o Wireshark. No GNU Radio Companion, seleciona-se o bloco **Socket PDU** e prime-se **E** para o ativar. No Wireshark, abre-se a interface **UDP Listener** na porta **5555**, com o tipo de payload **`wlan_withoutfcs`**. Depois inicia-se a captura e executa-se o circuito com **F6**.
+
+Testámos este ramo do recetor final com uma gravação de 20 tramas 64-QAM. Recebemos 20 datagramas com números de sequência de 0 a 19. Num ensaio separado, com a variante da Week 8 ligada ao Pluto, chegaram 2 976 tramas de controlo do nosso ponto de acesso ao Wireshark. [Ensaio com o Pluto e captura do Wireshark](https://github.com/Mariapeixoto12/SDR-project/tree/main/week8/comparacao)
+
 ## 6. Geração dos resultados e gráficos
 
 A partir da pasta principal do projeto, executar:

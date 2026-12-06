@@ -1,4 +1,3 @@
-
 # Recetor OFDM IEEE 802.11
 
 ### GNU Radio e ADALM-Pluto
@@ -26,12 +25,12 @@ Implementação e avaliação experimental de melhoramentos ao recetor original.
 - [Avaliação do desempenho dos equalizadores](Channel-Equalization-Performance)
 - [PDR em função do SNR para quatro modulações](Packet-Delivery-Ratio)
 - [Adaptação do limite de encaminhamento de amostras](Adaptive-Frame-Length-Processing)
+- [Melhoria da deteção e descodificação de tramas consecutivas](Consecutive-Frame-Detection)
 - [Seleção do equalizador durante a execução](Runtime-Equalizer-Selection)
 
 ## 3. Recetor Final
 
 - [Recetor final - Implementação e validação experimental](Final-Receiver)
-
 
 ## Repositório do Projeto
 

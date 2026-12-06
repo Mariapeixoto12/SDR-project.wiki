@@ -98,3 +98,29 @@ A substituição dos blocos Moving Average por filtros FIR permitiu descodificar
 Estes resultados justificaram a utilização dos filtros FIR na cadeia de sincronização do recetor final, embora não permitam concluir que esta implementação apresenta melhor desempenho em todas as condições de canal.
 
 As gravações geradas foram posteriormente utilizadas nas experiências de multipath, fading e adaptação do comprimento de processamento das tramas.
+
+## 8. Tramas consecutivas
+
+Usámos a gravação controlada de 20 tramas em 64-QAM 2/3, com 100 bytes de payload. A gravação tinha 1000 amostras a zero entre tramas. Alterámos apenas o número de zeros entre o fim de uma trama e o início da próxima. O início e o fim da gravação mantiveram amostras a zero.
+
+Reproduzimos cada sequência no recetor final, com STA e sem acrescentar ruído. Contámos os números de sequência distintos à saída do WiFi Decode MAC, que já verificou o CRC.
+
+| Intervalo em amostras | Intervalo a 20 MS/s | Tramas válidas |
+|---:|---:|---:|
+| 2000 | 100,00 µs | 20/20 |
+| 1000 | 50,00 µs | 20/20 |
+| 500 | 25,00 µs | 20/20 |
+| 320 | 16,00 µs | 20/20 |
+| 300 | 15,00 µs | 20/20 |
+| 280 | 14,00 µs | 20/20 |
+| 240 | 12,00 µs | 1/20 |
+| 200 | 10,00 µs | 1/20 |
+| 160 | 8,00 µs | 1/20 |
+| 80 | 4,00 µs | 1/20 |
+| 40 | 2,00 µs | 1/20 |
+| 20 | 1,00 µs | 1/20 |
+| 10 | 0,50 µs | 1/20 |
+| 5 | 0,25 µs | 1/20 |
+| 0 | 0,00 µs | 1/20 |
+
+O menor intervalo testado com 20/20 tramas foi **280 amostras**. O resultado aplica-se à gravação de 64-QAM testada em condições ideais. [Gravação de partida](https://github.com/Mariapeixoto12/SDR-project/blob/main/enhancements/pdr_analysis/signals/64qam_100bytes_20.bin) · [CSV dos ensaios](https://github.com/Mariapeixoto12/SDR-project/blob/main/enhancements/frame_generation_sync/results/tramas_consecutivas_64qam.csv)

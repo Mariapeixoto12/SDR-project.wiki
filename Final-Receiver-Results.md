@@ -177,3 +177,16 @@ Ligámos o Pluto por USB e usámos o **recetor final** no canal 6 (2437 MHz), co
 | SNR médio estimado pelo recetor | 24,21 dB |
 
 O Wireshark recebeu as 910 tramas que o recetor validou durante o ensaio. A contagem por tipo também coincide nos dois registos. O Pluto assinalou overflows durante a aquisição, pelo que os 20 MS/s são a configuração pedida ao dispositivo. O total de tramas transmitidas pelo ar era desconhecido. [Contagem por subtipo exportada da captura](https://github.com/Mariapeixoto12/SDR-project/blob/main/final_version/results/wireshark_ao_vivo.csv) · [Configuração do ensaio](Final-Receiver-Implementation#ver-as-tramas-no-wireshark)
+
+## Ensaio de ganho do Pluto
+
+Variámos o ganho no **PlutoSDR Source** da versão final. Fizemos três corridas de 20 segundos com cada configuração, alternando a ordem. Mantivemos o Pluto ligado por USB, o canal 6 (2437 MHz), o equalizador STA e a taxa configurada de 20 MS/s. Durante as medições, enviámos pings de 800 bytes regularmente para o mesmo router. A receção incluiu o restante tráfego presente no canal. Para repetir, seleciona-se **Manual** em **Gain Mode** e indica-se o valor no campo **Manual Gain** do PlutoSDR Source. Para a referência automática, seleciona-se **Slow Attack**.
+
+| Ganho | Mediana de tramas válidas | Mínimo–máximo de tramas | Mediana do SNR médio (dB) | Taxa mediana recebida (MS/s) |
+|---|---:|---:|---:|---:|
+| Manual, 20 dB | 804 | 174–2 424 | 19,00 | 4,93 |
+| Manual, 40 dB | 2 174 | 1 532–2 738 | 29,65 | 4,86 |
+| Manual, 60 dB | 1 450 | 631–4 159 | 24,75 | 4,59 |
+| Automático, Slow Attack | 2 134 | 1 606–2 788 | 26,94 | 4,58 |
+
+Neste ensaio, **40 dB em modo manual** deram a maior mediana de tramas válidas e de SNR. O número de tramas variou entre corridas e houve avisos de overflow em todos os modos. O SNR foi estimado nas tramas descodificadas e as contagens referem-se ao tráfego observado durante cada corrida. [CSV das 12 corridas](https://github.com/Mariapeixoto12/SDR-project/blob/main/final_version/results/ensaio_ganho_pluto.csv)

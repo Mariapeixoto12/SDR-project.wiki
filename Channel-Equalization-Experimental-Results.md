@@ -1,4 +1,3 @@
-
 ## 1. Testes preliminares com BPSK
 
 Inicialmente, utilizámos a gravação de referência da Week 5 para comparar o comportamento dos quatro equalizadores em diferentes condições de canal.
@@ -34,14 +33,14 @@ Configurámos os coeficientes do canal como `[1, 0, 0.5]`, sem introduzir ruído
 
 Verificámos que os equalizadores LS, LMS e STA conseguiram descodificar todas as tramas.
 
-No caso do COMB, apesar de serem detetados preâmbulos, não conseguimos descodificar nenhuma trama válida. Esta observação indica um problema numa etapa posterior à deteção, não permitindo atribuir a falha exclusivamente à sincronização.
+No caso do COMB, apesar de serem detetados preâmbulos, não conseguimos descodificar nenhuma trama válida. Esta observação mostra que a deteção inicial das tramas não garante o sucesso das restantes etapas da cadeia de receção. Contudo, não permite identificar inequivocamente a etapa responsável pela falha.
 
 ### 2.2 Variação da amplitude da reflexão - COMB
 
 Tendo em conta os resultados anteriores, decidimos variar a amplitude da reflexão para avaliar o comportamento do equalizador COMB.
 
 | Amplitude da reflexão | Tramas válidas | Taxa de descodificação |
-|---:|---:|---:|
+|---|---:|---:|
 | 0.10 | 20 | 100% |
 | 0.15 | 20 | 100% |
 | 0.175 | 19 | 95% |
@@ -134,11 +133,15 @@ A utilização de gravações controladas com 64-QAM permitiu identificar difere
 - COMB apresentou uma elevada sensibilidade ao aumento da amplitude da reflexão.
 - LS apresentou dificuldades na descodificação de tramas em canais variáveis no tempo.
 
-Estes resultados permitiram compreender melhor o comportamento dos diferentes equalizadores em função das condições do canal.
+Os resultados obtidos justificam a utilização do STA como equalizador inicial do recetor final, uma vez que apresentou resultados consistentes tanto nos testes de multipath como nos testes de fading.
 
-Contudo, o número limitado de tramas, as seeds utilizadas e a utilização de uma configuração fixa de modulação e payload não permitem generalizar os resultados para todas as condições de comunicação.
+Contudo, não foi possível identificar um equalizador universalmente superior. A possibilidade de selecionar o algoritmo de equalização durante a execução permite adaptar o recetor a diferentes condições de receção.
 
-O SNR apresentado pelo recetor é calculado a partir das tramas descodificadas com sucesso, não correspondendo a uma medição independente do SNR do canal.
+O número limitado de tramas, as seeds utilizadas e a utilização de uma configuração fixa de modulação e payload não permitem generalizar os resultados para todas as condições de comunicação.
+
+Os valores de SNR registados correspondem às estimativas associadas às tramas descodificadas com sucesso, não constituindo uma medição independente do SNR do canal.
+
+[Seleção dinâmica do equalizador](Runtime-Equalizer-Selection)
 
 ## 6. Dados experimentais
 
@@ -156,4 +159,5 @@ As imagens dos ensaios encontram-se disponíveis em:
 
 ---
 
-[Consultar a implementação e fundamentação teórica](https://github.com/Mariapeixoto12/SDR-project/wiki/Channel-Equalization-Implementation)
+- [Consultar a implementação e fundamentação teórica](Channel-Equalization-Implementation)
+- [Estudo complementar do PDR em função do SNR](Packet-Delivery-Ratio)

@@ -3,31 +3,33 @@
 
 ### Desenvolvimento do recetor
 
-- [Semana 1 - Deteção de tramas e autocorrelação](Week-1---Frame-Detection)
-- [Semana 2 - Sincronização do preâmbulo curto](Week-2)
-- [Semana 3 - Sincronização do preâmbulo longo](Week-3)
-- [Semana 4 - Desmodulação OFDM e FFT](Week-4)
-- [Semana 5 - Equalização do canal](Week-5)
-- [Semana 6 - Processamento do campo SIGNAL](Week-6)
-- [Semana 7 - Descodificação das tramas MAC](Week-7)
-- [Semana 8 - Interoperabilidade com o ADALM-Pluto](Week-8)
-  - [Recetor melhorado (Upgraded)](Week-8-Upgraded-Receiver)
-  - [Recetor otimizado (Optimized)](Week-8-Optimized-Receiver)
+- [Week 1 - Frame Detection and Autocorrelation](Week-1---Frame-Detection)
+- [Week 2 - Short Preamble Synchronization](Week-2)
+- [Week 3 - Long Preamble Synchronization](Week-3)
+- [Week 4 - OFDM Demodulation and FFT](Week-4)
+- [Week 5 - Channel Equalization](Week-5)
+- [Week 6 - SIGNAL Field Processing](Week-6)
+- [Week 7 - MAC Frame Decoding](Week-7)
+- [Week 8 - ADALM-Pluto Interoperability](Week-8)
+  - [Upgraded Receiver](Week-8-Upgraded-Receiver)
+  - [Optimized Receiver](Week-8-Optimized-Receiver)
 
 ### Melhoramentos do recetor
 
-- [Geração controlada de tramas e melhoria da sincronização](Controlled-Frame-Generation-and-Synchronization-Reliability)
-  - [Implementação](Frame-Generation-and-Synchronization-Implementation)
-  - [Resultados experimentais](Frame-Generation-and-Synchronization-Results)
-- [Avaliação do desempenho dos equalizadores](Channel-Equalization-Performance)
-  - [Implementação](Channel-Equalization-Implementation)
-  - [Resultados experimentais](Channel-Equalization-Experimental-Results)
-- [Adaptação do comprimento de processamento das tramas](Adaptive-Frame-Length-Processing)
-- [Seleção dinâmica do equalizador](Runtime-Equalizer-Selection)
+- [Controlled Frame Generation and Synchronization Reliability](Controlled-Frame-Generation-and-Synchronization-Reliability)
+  - [Implementation](Frame-Generation-and-Synchronization-Implementation)
+  - [Experimental Results](Frame-Generation-and-Synchronization-Results)
+- [Channel Equalization Performance](Channel-Equalization-Performance)
+  - [Implementation](Channel-Equalization-Implementation)
+  - [Experimental Results](Channel-Equalization-Experimental-Results)
+- [Adaptive Frame Length Processing - Experimental Study](Adaptive-Frame-Length-Processing)
+  - [Implementation](Adaptive-Frame-Length-Implementation)
+  - [Experimental Results](Adaptive-Frame-Length-Results)
+- [Runtime Equalizer Selection](Runtime-Equalizer-Selection)
 
 ### Recetor final
 
-- [Implementação e validação experimental](Final-Receiver)
+- [Implementation and Experimental Validation](Final-Receiver)
 
 ### Referências
 

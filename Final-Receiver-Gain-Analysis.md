@@ -20,10 +20,10 @@ Durante os testes, enviámos regularmente pings de 800 bytes para o mesmo router
 
 | Ganho | Mediana de tramas válidas | Mínimo–máximo | Mediana do SNR médio (dB) | Taxa mediana recebida (MS/s) |
 |---|---:|---:|---:|---:|
-| Manual — 20 dB | 804 | 174–2424 | 19,00 | 4,93 |
-| Manual — 40 dB | 2174 | 1532–2738 | 29,65 | 4,86 |
-| Manual — 60 dB | 1450 | 631–4159 | 24,75 | 4,59 |
-| Slow Attack | 2134 | 1606–2788 | 26,94 | 4,58 |
+| Manual - 20 dB | 804 | 174-2424 | 19,00 | 4,93 |
+| Manual - 40 dB | 2174 | 1532-2738 | 29,65 | 4,86 |
+| Manual - 60 dB | 1450 | 631-4159 | 24,75 | 4,59 |
+| Slow Attack | 2134 | 1606-2788 | 26,94 | 4,58 |
 
 ![Resultados dos ensaios de ganho](https://raw.githubusercontent.com/Mariapeixoto12/SDR-project/main/prints/final_version/ganho_pluto_resultados.png)
 

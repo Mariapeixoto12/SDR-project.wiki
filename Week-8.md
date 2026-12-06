@@ -1,20 +1,20 @@
 
-# ADALM-Pluto Interoperability
+# Interoperabilidade com o ADALM-Pluto
 
-The objective of Week 8 was to adapt the IEEE 802.11 OFDM receiver for over-the-air Wi-Fi reception using the ADALM-Pluto.
+O objetivo da Semana 8 consistiu em adaptar o recetor OFDM IEEE 802.11 para a receção de sinais Wi-Fi pelo ar, utilizando o ADALM-Pluto.
 
-## Receiver Versions
+## Versões do Recetor
 
-### 1. Upgraded Receiver
+### 1. Recetor Melhorado (Upgraded)
 
-Adaptation of the receiver for over-the-air Wi-Fi reception and automatic counting of valid MAC frames.
+Adaptação do recetor para a receção de sinais Wi-Fi pelo ar e contabilização automática das tramas MAC válidas.
 
-- [Documentation](Week-8-Upgraded-Receiver)
-- [Source Code](https://github.com/Mariapeixoto12/SDR-project/tree/main/week8/upgraded)
+- [Documentação](Week-8-Upgraded-Receiver)
+- [Código-fonte](https://github.com/Mariapeixoto12/SDR-project/tree/main/week8/upgraded)
 
-### 2. Optimized Receiver
+### 2. Recetor Otimizado (Optimized)
 
-Signal processing optimizations, automated receiver statistics, CSV export and graphical analysis of experimental results.
+Otimização do processamento do sinal, recolha automática de estatísticas, exportação de resultados para CSV e análise gráfica dos resultados experimentais.
 
-- [Documentation](Week-8-Optimized-Receiver)
-- [Source Code](https://github.com/Mariapeixoto12/SDR-project/tree/main/week8/optimized)
+- [Documentação](Week-8-Optimized-Receiver)
+- [Código-fonte](https://github.com/Mariapeixoto12/SDR-project/tree/main/week8/optimized)

@@ -14,6 +14,7 @@
   - [Upgraded Receiver](Week-8-Upgraded-Receiver)
   - [Optimized Receiver](Week-8-Optimized-Receiver)
 
+
 ### Melhoramentos do recetor
 
 - [Controlled Frame Generation and Synchronization Reliability](Controlled-Frame-Generation-and-Synchronization-Reliability)
@@ -32,6 +33,7 @@
 - [Consecutive Frame Detection](Consecutive-Frame-Detection)
   - [Implementation](Consecutive-Frame-Detection-Implementation)
   - [Experimental Results](Consecutive-Frame-Detection-Results)
+  - [Receiver Performance Comparison](Week-8-Receiver-Comparison)
 
 ### Recetor final
 

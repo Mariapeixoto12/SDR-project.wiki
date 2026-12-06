@@ -31,7 +31,9 @@
 
 ### Recetor final
 
-- [Implementation and Experimental Validation](Final-Receiver)
+- [Final Receiver](Final-Receiver)
+  - [Implementation and Configuration](Final-Receiver-Implementation)
+  - [Experimental Results](Final-Receiver-Results)
 
 ### Referências
 

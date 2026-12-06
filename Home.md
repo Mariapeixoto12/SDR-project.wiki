@@ -17,7 +17,7 @@ Desenvolvimento progressivo do recetor OFDM IEEE 802.11 ao longo de oito semanas
 - [Semana 7 - Descodificação de tramas MAC](Week-7)
 - [Semana 8 - Interoperabilidade com o ADALM-Pluto](Week-8)
 
-## 2. Melhoramentos do Recetor
+## 2. Melhoramentos e Estudos Experimentais
 
 Implementação e avaliação experimental de melhoramentos ao recetor original.
 
@@ -27,10 +27,17 @@ Implementação e avaliação experimental de melhoramentos ao recetor original.
 - [Adaptação do limite de encaminhamento de amostras](Adaptive-Frame-Length-Processing)
 - [Melhoria da deteção e descodificação de tramas consecutivas](Consecutive-Frame-Detection)
 - [Seleção do equalizador durante a execução](Runtime-Equalizer-Selection)
+- [Comparação do desempenho dos recetores](Week-8-Receiver-Comparison)
 
 ## 3. Recetor Final
 
-- [Recetor final - Implementação e validação experimental](Final-Receiver)
+- [Apresentação do recetor final](Final-Receiver)
+- [Implementação e configuração](Final-Receiver-Implementation)
+- [Resultados experimentais](Final-Receiver-Results)
+  - [Receção de sinais Wi-Fi reais](Final-Receiver-WiFi-Reception)
+  - [Validação da seleção dinâmica do equalizador](Final-Receiver-Equalizer-Validation)
+  - [Validação com Wireshark](Final-Receiver-Wireshark)
+  - [Avaliação da influência do ganho](Final-Receiver-Gain-Analysis)
 
 ## Repositório do Projeto
 

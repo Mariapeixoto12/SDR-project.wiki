@@ -3,28 +3,18 @@
 
 The objective of Week 8 was to adapt the IEEE 802.11 OFDM receiver for over-the-air Wi-Fi reception using the ADALM-Pluto.
 
-Three versions of the receiver were developed to validate interoperability, automate experimental data collection and optimize signal processing.
-
 ## Receiver Versions
 
-### 1. Original Receiver
+### 1. Upgraded Receiver
 
-Over-the-air reception and validation of decoded MAC frames using Message Debug.
+Adaptation of the receiver for over-the-air Wi-Fi reception and automatic counting of valid MAC frames.
 
-[Original Receiver](Week-8-Original-Receiver)
+- [Documentation](Week-8-Upgraded-Receiver)
+- [Source Code](https://github.com/Mariapeixoto12/SDR-project/tree/main/week8/upgraded)
 
-### 2. Upgraded Receiver
+### 2. Optimized Receiver
 
-Introduction of the MAC Frame Counter and automated analysis of decoded frames.
+Signal processing optimizations, automated receiver statistics, CSV export and graphical analysis of experimental results.
 
-[Upgraded Receiver](Week-8-Upgraded-Receiver)
-
-### 3. Optimized Receiver
-
-Signal processing optimizations, automated statistics and experimental data export.
-
-[Optimized Receiver](Week-8-Optimized-Receiver)
-
-## Source Code
-
-[Week 8 - GitHub Repository](https://github.com/Mariapeixoto12/SDR-project/tree/main/week8)
+- [Documentation](Week-8-Optimized-Receiver)
+- [Source Code](https://github.com/Mariapeixoto12/SDR-project/tree/main/week8/optimized)

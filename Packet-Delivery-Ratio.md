@@ -1,58 +1,250 @@
-# Packet Delivery Ratio
+## 1. Objetivo
 
-O PDR é a percentagem de tramas enviadas que o recetor consegue recuperar. Se enviarmos 20 e 7 passarem na verificação de CRC do WiFi Decode MAC, o PDR é `7 ÷ 20 × 100 = 35%`.
+O objetivo deste estudo consistiu em avaliar o Packet Delivery Ratio (PDR) do recetor IEEE 802.11 OFDM em função do SNR, considerando diferentes modulações e algoritmos de equalização.
 
-## De onde partimos
+O PDR corresponde à percentagem de tramas transmitidas que o recetor consegue recuperar corretamente:
 
-O circuito de partida lê a gravação da Week 5 e usa o **Channel Model** para lhe acrescentar ruído. Na configuração guardada, usa STA, tem **Noise Voltage = 0,60** e abre os gráficos do GNU Radio. Na cópia para o PDR, mantivemos a cadeia de receção e trocámos a entrada por uma gravação com um número conhecido de tramas. Passámos a escolher o **SNR em dB** e acrescentámos a conta do PDR no contador à saída do **WiFi Decode MAC**. [Circuito de partida](https://github.com/Mariapeixoto12/SDR-project/blob/main/enhancements/equalizer_performance/noise/equalizer_noise_comparison.grc)
+$$
+PDR=\frac{N_{valid}}{N_{transmitted}}\times100
+$$
 
-## Primeiro ensaio
+Por exemplo, se transmitirmos 20 tramas e 7 passarem na verificação de CRC do WiFi Decode MAC, obtemos um PDR de 35%.
 
-O controlo usa `64qam_referencia.bin`, uma gravação de dez tramas 64-QAM guardada junto do circuito, em `enhancements/pdr_analysis/`. Com `awgn_on = False`, o Channel Model acrescenta zero ruído. O File Source lê o ficheiro uma vez. Ao correr com **F6**, o circuito termina sozinho e mostra `PDR: 10/10 = 100.0%` na consola. O contador escreve uma linha no CSV por cada trama que passou o CRC, por isso o CSV do controlo tem dez linhas de dados. [Circuito do PDR](https://github.com/Mariapeixoto12/SDR-project/blob/main/enhancements/pdr_analysis/pdr_analysis.grc) · [Gravação do controlo](https://github.com/Mariapeixoto12/SDR-project/blob/main/enhancements/pdr_analysis/64qam_referencia.bin) · [CSV das dez tramas](https://github.com/Mariapeixoto12/SDR-project/blob/main/enhancements/pdr_analysis/results/controlo_10_tramas.csv)
+## 2. Implementação
 
-![Consola do GNU Radio no controlo sem ruído, 10 tramas válidas](https://raw.githubusercontent.com/Mariapeixoto12/SDR-project/main/enhancements/pdr_analysis/results/controlo_consola.png)
+Partimos do circuito desenvolvido anteriormente para avaliar o desempenho dos equalizadores na presença de ruído AWGN.
 
-O GNU Radio Companion gera o `pdr_analysis.py` a partir do circuito quando usamos **F5** ou **F6**. Aproveitámos o bloco Python que já registava as tramas e acrescentámos a conta do PDR. Ao correr o circuito, esse bloco guarda um CSV em `results/` e escreve o PDR na consola. O script à parte `gerar_graficos.py` lê as tabelas com os resultados de várias execuções e desenha os gráficos. [Python gerado pelo GNU Radio](https://github.com/Mariapeixoto12/SDR-project/blob/main/enhancements/pdr_analysis/pdr_analysis.py) · [Script dos gráficos](https://github.com/Mariapeixoto12/SDR-project/blob/main/enhancements/pdr_analysis/gerar_graficos.py)
+O circuito original utiliza a gravação da Week 5 e o bloco Channel Model para introduzir ruído. Na configuração guardada, utiliza o equalizador STA, um Noise Voltage de 0,60 e os blocos de visualização do GNU Radio.
 
-## Comparação de modulações
+Na versão desenvolvida para a análise do PDR:
 
-O Controlled Frame Generator gerou gravações de 20 tramas com 100 bytes de payload. A contagem à saída do transmissor OFDM foi confirmada pelas etiquetas `packet_len`. As tramas recebidas foram comparadas com as enviadas e cada uma foi contada uma vez. Sem ruído, chegaram as 20 tramas em todas as modulações. O controlo adicional com 64-QAM e 1500 bytes também deu 20/20. [Circuito do gerador](https://github.com/Mariapeixoto12/SDR-project/blob/main/enhancements/frame_generation_sync/wifi_loopback.grc)
+- Substituímos a gravação original por sinais com um número conhecido de tramas.
+- Mantivemos a cadeia principal de receção.
+- Passámos a configurar o ruído em função do SNR pretendido, em dB.
+- Acrescentámos o cálculo automático do PDR ao MAC Frame Counter.
 
-Medimos a potência do sinal enquanto havia uma trama. A partir dessa potência, calculámos quanto ruído era preciso acrescentar para cada valor de SNR. Confirmámos o valor comparando o sinal antes e depois de acrescentar ruído. O gráfico usa o SNR que pedimos ao canal. O `Mean SNR` da consola é o valor que o recetor estima a partir das tramas que conseguiu receber. Usámos LS para toda a comparação de modulações.
+A contagem é realizada à saída do WiFi Decode MAC, após a verificação do CRC.
 
-Nos valores de SNR ensaiados, o primeiro resultado de 20/20 foi a 7 dB em BPSK, 10 dB em QPSK, 16 dB em 16-QAM e 22 dB em 64-QAM. As taxas de codificação usadas estão na legenda. [Dados das medições](https://github.com/Mariapeixoto12/SDR-project/blob/main/enhancements/pdr_analysis/results/pdr_20_tramas.csv)
+### Ficheiros associados
 
-![PDR em função do SNR para as quatro modulações](https://raw.githubusercontent.com/Mariapeixoto12/SDR-project/main/enhancements/pdr_analysis/results/pdr_20_tramas.png)
+- [Circuito de partida](https://github.com/Mariapeixoto12/SDR-project/blob/main/enhancements/equalizer_performance/noise/equalizer_noise_comparison.grc)
+- [Circuito de análise do PDR](https://github.com/Mariapeixoto12/SDR-project/blob/main/enhancements/pdr_analysis/pdr_analysis.grc)
+- [Código Python](https://github.com/Mariapeixoto12/SDR-project/blob/main/enhancements/pdr_analysis/pdr_analysis.py)
+- [Programa de geração dos gráficos](https://github.com/Mariapeixoto12/SDR-project/blob/main/enhancements/pdr_analysis/gerar_graficos.py)
 
-## Comparação de equalizadores
+O GNU Radio Companion gera o ficheiro `pdr_analysis.py` a partir do circuito quando utilizamos F5 ou F6.
 
-Para cada valor de SNR, corremos a mesma gravação de 20 tramas 64-QAM 2/3 com cada equalizador. Deixámos o campo `Seed` com o valor que vinha no circuito, 42. Esse valor faz o GNU Radio gerar a mesma sequência de ruído quando repetimos o ensaio, para os quatro equalizadores receberem o mesmo sinal com ruído. A tabela mostra quantas das 20 tramas passaram na verificação de CRC. [Dados das medições](https://github.com/Mariapeixoto12/SDR-project/blob/main/enhancements/pdr_analysis/results/pdr_equalizadores.csv)
+Durante a execução, o contador apresenta o PDR na consola e guarda os resultados individuais das tramas válidas num ficheiro CSV.
+
+## 3. Validação inicial
+
+Inicialmente, utilizámos uma gravação de referência com dez tramas 64-QAM, guardada no ficheiro `64qam_referencia.bin`.
+
+Com `awgn_on = False`, o Channel Model não acrescenta ruído e o File Source lê a gravação uma única vez.
+
+Obtivemos os seguintes resultados:
+
+| Parâmetro | Resultado |
+|---|---:|
+| Tramas transmitidas | 10 |
+| Tramas válidas | 10 |
+| PDR | 100% |
+
+![Controlo sem ruído](https://raw.githubusercontent.com/Mariapeixoto12/SDR-project/main/enhancements/pdr_analysis/results/controlo_consola.png)
+
+*Figura 1 - Validação inicial do cálculo do PDR, com dez tramas válidas.*
+
+O ficheiro CSV obtido contém dez linhas de dados, correspondentes às dez tramas que passaram na verificação do CRC.
+
+- [Gravação de referência](https://github.com/Mariapeixoto12/SDR-project/blob/main/enhancements/pdr_analysis/64qam_referencia.bin)
+- [CSV das dez tramas](https://github.com/Mariapeixoto12/SDR-project/blob/main/enhancements/pdr_analysis/results/controlo_10_tramas.csv)
+
+## 4. Comparação de modulações
+
+### Configuração experimental
+
+Utilizámos o Controlled Frame Generator para gerar gravações com 20 tramas e um payload de 100 bytes.
+
+O número de tramas geradas foi confirmado através das etiquetas `packet_len` à saída do transmissor OFDM.
+
+As tramas recebidas foram comparadas com as transmitidas, contabilizando cada trama apenas uma vez.
+
+Nos ensaios sem ruído adicional, conseguimos descodificar as 20 tramas em todas as modulações. Realizámos também um controlo adicional com 64-QAM e um payload de 1500 bytes, obtendo igualmente 20/20 tramas válidas.
+
+- [Circuito do gerador](https://github.com/Mariapeixoto12/SDR-project/blob/main/enhancements/frame_generation_sync/wifi_loopback.grc)
+- [Gravações e potências dos sinais](https://github.com/Mariapeixoto12/SDR-project/blob/main/enhancements/pdr_analysis/results/sinais_20_tramas.csv)
+
+### Configuração do SNR
+
+Medimos a potência do sinal nas regiões correspondentes às tramas, excluindo os intervalos sem transmissão.
+
+A partir dessa potência, calculámos a potência de ruído necessária para obter o SNR pretendido:
+
+$$
+P_{noise}=\frac{P_{signal}}{10^{SNR_{dB}/10}}
+$$
+
+Confirmámos o SNR obtido através da comparação entre o sinal original e o sinal após a introdução do ruído.
+
+É importante distinguir:
+
+- **SNR alvo:** valor configurado no modelo de canal e utilizado nos gráficos de PDR.
+- **Mean SNR:** estimativa apresentada pelo recetor, calculada a partir das tramas descodificadas com sucesso.
+
+Utilizámos o equalizador LS durante toda a comparação de modulações.
+
+### Resultados experimentais
+
+![PDR em função do SNR](https://raw.githubusercontent.com/Mariapeixoto12/SDR-project/main/enhancements/pdr_analysis/results/pdr_20_tramas.png)
+
+*Figura 2 - PDR em função do SNR para as quatro combinações de modulação e codificação.*
+
+Os primeiros valores de SNR testados para os quais obtivemos 20/20 tramas válidas foram:
+
+| Modulação e codificação | SNR alvo | PDR |
+|---|---:|---:|
+| BPSK 1/2 | 7 dB | 100% |
+| QPSK 1/2 | 10 dB | 100% |
+| 16-QAM 1/2 | 16 dB | 100% |
+| 64-QAM 2/3 | 22 dB | 100% |
+
+Observámos que as combinações de modulação e codificação de ordem superior necessitaram de valores de SNR mais elevados para atingir 100% de PDR nas condições testadas.
+
+Este comportamento é consistente com a menor distância relativa entre os pontos das constelações de ordem superior, considerando a mesma potência média do sinal.
+
+Contudo, os valores obtidos não representam requisitos mínimos universais de SNR, uma vez que dependem também da taxa de codificação, do comprimento das tramas, do equalizador e das condições do canal.
+
+[Consultar os dados das medições](https://github.com/Mariapeixoto12/SDR-project/blob/main/enhancements/pdr_analysis/results/pdr_20_tramas.csv)
+
+## 5. Comparação de equalizadores
+
+### Configuração experimental
+
+Para comparar os algoritmos de equalização, utilizámos a mesma gravação de 20 tramas 64-QAM 2/3, com os equalizadores LS, LMS, COMB e STA.
+
+Mantivemos o parâmetro Seed do Channel Model em 42, permitindo reproduzir a mesma sequência de ruído para cada equalizador, para um determinado SNR.
+
+Desta forma, procurámos garantir condições comparáveis entre os quatro algoritmos.
+
+### Resultados experimentais
 
 | SNR alvo | LS | LMS | COMB | STA |
 |---|---:|---:|---:|---:|
-| 18 dB | 0 | 0 | 12 | 11 |
-| 19 dB | 7 | 5 | 18 | 17 |
-| 20 dB | 17 | 12 | 20 | 18 |
-| 22 dB | 20 | 18 | 20 | 20 |
+| 18 dB | 0/20 | 0/20 | 12/20 | 11/20 |
+| 19 dB | 7/20 | 5/20 | 18/20 | 17/20 |
+| 20 dB | 17/20 | 12/20 | 20/20 | 18/20 |
+| 22 dB | 20/20 | 18/20 | 20/20 | 20/20 |
 
-A 18 dB, fizemos os quatro ensaios. O LS e o LMS deram 0/20, o COMB 12/20 e o STA 11/20. O COMB foi o primeiro a recuperar as 20 tramas, a 20 dB. Testámos 20 tramas com uma sequência de ruído em cada ponto.
+![Comparação do PDR dos equalizadores](https://raw.githubusercontent.com/Mariapeixoto12/SDR-project/main/enhancements/pdr_analysis/results/pdr_equalizadores.png)
 
-As capturas da consola mostram a repetição do ensaio com 64-QAM a 19 dB. Chegaram [7/20 com LS](https://github.com/Mariapeixoto12/SDR-project/blob/main/enhancements/pdr_analysis/results/ls_19db_consola.png) e [18/20 com COMB](https://github.com/Mariapeixoto12/SDR-project/blob/main/enhancements/pdr_analysis/results/comb_19db_consola.png).
+*Figura 3 - Comparação do PDR em função do SNR para os quatro equalizadores, utilizando 64-QAM 2/3.*
 
-![Comparação de PDR para 64-QAM com quatro equalizadores](https://raw.githubusercontent.com/Mariapeixoto12/SDR-project/main/enhancements/pdr_analysis/results/pdr_equalizadores.png)
+A 18 dB, os equalizadores LS e LMS não conseguiram descodificar nenhuma trama válida, enquanto o COMB e o STA obtiveram um PDR de 60% e 55%, respetivamente.
 
-O programa [gerar_graficos.py](https://github.com/Mariapeixoto12/SDR-project/blob/main/enhancements/pdr_analysis/gerar_graficos.py) lê os dois CSV de medições e volta a criar os dois gráficos com `python gerar_graficos.py` na pasta do ensaio.
+A 19 dB, obtivemos:
 
-## O que concluímos para o recetor final
+| Equalizador | PDR |
+|---|---:|
+| LS | 35% |
+| LMS | 25% |
+| COMB | 90% |
+| STA | 85% |
 
-O circuito final mantém a mesma sequência de sincronização, FFT de 64 pontos, equalização e validação pelo CRC. A entrada passa a ser o Pluto e o equalizador pode ser escolhido durante a execução. Na simulação com LS, 64-QAM 2/3 precisou de um SNR mais alto do que as outras combinações de modulação e codificação para receber as 20 tramas. No ensaio a 19 dB, o COMB recuperou 18 de 20 tramas em 64-QAM, o STA 17, o LS 7 e o LMS 5. Isto justifica ter a seleção de equalizador disponível no recetor final.
+O COMB foi o primeiro equalizador a atingir 100% de PDR nos valores de SNR testados, a 20 dB.
 
-As medições comparam uma gravação de 20 tramas e uma realização de ruído por ponto. Os valores do gráfico aplicam-se ao canal simulado. No ensaio final pelo ar, contamos as tramas válidas e observamos o SNR estimado pelo recetor. Para calcular PDR pelo ar, também precisaríamos do número de tramas transmitidas. [Circuito final](https://github.com/Mariapeixoto12/SDR-project/blob/main/final_version/week8_final_pluto.grc) · [Resultados pelo ar](Final-Receiver-Results)
+A 22 dB, os equalizadores LS, COMB e STA conseguiram descodificar todas as tramas, enquanto o LMS obteve um PDR de 90%.
 
-## Repetir o ensaio de 19 dB
+As capturas da consola permitem confirmar os resultados obtidos a 19 dB:
 
-1. No **File Source**, selecionar [`signals/64qam_100bytes_20.bin`](https://github.com/Mariapeixoto12/SDR-project/blob/main/enhancements/pdr_analysis/signals/64qam_100bytes_20.bin). Colocar `tramas_enviadas = 20` e `signal_power = 0.986888735`.
-2. Colocar `awgn_on = True` e `snr_db = 19`. O Channel Model calcula a amplitude do ruído para esse SNR. Correr com **F6**. Com LS, a consola deu `PDR: 7/20 = 35.0%`.
-3. Para testar COMB, colocar `ieee802_11.COMB` no algoritmo do **WiFi Frame Equalizer** e escrever `"COMB"` no campo **Equalizer** do contador para que o CSV tenha o nome certo. O ensaio deu `PDR: 18/20 = 90.0%`.
+- [LS - 7/20 tramas válidas](https://github.com/Mariapeixoto12/SDR-project/blob/main/enhancements/pdr_analysis/results/ls_19db_consola.png)
+- [COMB - 18/20 tramas válidas](https://github.com/Mariapeixoto12/SDR-project/blob/main/enhancements/pdr_analysis/results/comb_19db_consola.png)
 
-Para trocar a modulação, selecionar a gravação correspondente na pasta `signals` e copiar a sua potência. [Gravações e potências](https://github.com/Mariapeixoto12/SDR-project/blob/main/enhancements/pdr_analysis/results/sinais_20_tramas.csv)
+[Consultar os dados das medições](https://github.com/Mariapeixoto12/SDR-project/blob/main/enhancements/pdr_analysis/results/pdr_equalizadores.csv)
+
+### Análise dos resultados
+
+Nas condições de ruído AWGN testadas, os equalizadores COMB e STA apresentaram os melhores resultados para os valores de SNR mais baixos considerados.
+
+Estes resultados complementam os ensaios de multipath e fading apresentados em [Channel Equalization Performance](Channel-Equalization-Performance), nos quais observámos que o comportamento dos equalizadores depende das características do canal.
+
+Apesar dos resultados favoráveis do COMB neste ensaio, este equalizador apresentou limitações nos testes anteriores com multipath.
+
+Assim, não podemos concluir que existe um equalizador universalmente superior.
+
+## 6. Reprodução das experiências
+
+### Repetir o ensaio a 19 dB
+
+1. No File Source, selecionar a [gravação 64qam_100bytes_20.bin](https://github.com/Mariapeixoto12/SDR-project/blob/main/enhancements/pdr_analysis/signals/64qam_100bytes_20.bin).
+
+2. Configurar os seguintes parâmetros:
+
+| Parâmetro | Valor |
+|---|---|
+| tramas_enviadas | 20 |
+| signal_power | 0.986888735 |
+| awgn_on | True |
+| snr_db | 19 |
+| Seed | 42 |
+
+3. Selecionar LS no WiFi Frame Equalizer e executar o circuito através de F6.
+
+O resultado obtido foi:
+
+`PDR: 7/20 = 35.0%`
+
+4. Para repetir o ensaio com COMB, selecionar `ieee802_11.COMB` no WiFi Frame Equalizer e configurar `"COMB"` no campo Equalizer do contador, para identificar corretamente os resultados no CSV.
+
+O resultado obtido foi:
+
+`PDR: 18/20 = 90.0%`
+
+Para testar outra modulação, selecionar a gravação correspondente na pasta `signals` e atualizar o valor de `signal_power`.
+
+- [Gravações utilizadas](https://github.com/Mariapeixoto12/SDR-project/tree/main/enhancements/pdr_analysis/signals)
+- [Potências dos sinais](https://github.com/Mariapeixoto12/SDR-project/blob/main/enhancements/pdr_analysis/results/sinais_20_tramas.csv)
+
+### Geração dos gráficos
+
+O programa `gerar_graficos.py` lê os dois ficheiros CSV de medições e gera automaticamente os gráficos apresentados nesta página.
+
+A partir da pasta `enhancements/pdr_analysis/`, executar:
+
+`python gerar_graficos.py`
+
+- [Programa de geração dos gráficos](https://github.com/Mariapeixoto12/SDR-project/blob/main/enhancements/pdr_analysis/gerar_graficos.py)
+- [Resultados experimentais](https://github.com/Mariapeixoto12/SDR-project/tree/main/enhancements/pdr_analysis/results)
+
+## 7. Integração no recetor final
+
+O recetor final mantém a cadeia de sincronização, FFT de 64 pontos, equalização e descodificação MAC com verificação do CRC.
+
+A entrada por ficheiro foi substituída pelo ADALM-Pluto e foi integrada a possibilidade de selecionar o algoritmo de equalização durante a execução.
+
+Os resultados deste estudo, juntamente com os testes de multipath e fading, justificam a disponibilização dos quatro equalizadores no recetor final, permitindo selecionar o algoritmo de acordo com as condições de receção.
+
+- [Seleção dinâmica do equalizador](Runtime-Equalizer-Selection)
+- [Circuito final](https://github.com/Mariapeixoto12/SDR-project/blob/main/final_version/week8_final_pluto.grc)
+
+## 8. Conclusão
+
+A utilização de gravações controladas permitiu avaliar quantitativamente o desempenho do recetor em função do SNR.
+
+Os resultados demonstraram que:
+
+- As combinações de modulação e codificação de ordem superior necessitaram de valores de SNR mais elevados para atingir 100% de PDR nas condições testadas.
+- Os equalizadores COMB e STA apresentaram os melhores resultados nos ensaios com 64-QAM 2/3 e valores de SNR entre 18 e 20 dB.
+- O desempenho dos equalizadores depende das condições do canal, não sendo possível identificar um algoritmo universalmente superior.
+
+Cada ponto experimental corresponde a uma gravação de 20 tramas e a uma única realização de ruído. Consequentemente, os resultados não permitem generalizar os valores de PDR para outras realizações de ruído ou condições de comunicação.
+
+Nos ensaios com sinais Wi-Fi reais, não controlámos o número total de tramas transmitidas, pelo que não foi possível calcular o PDR.
+
+Nessas condições, a avaliação do recetor baseou-se no número de tramas válidas e nas estatísticas disponibilizadas durante a receção.
+
+## Documentação complementar
+
+- [Geração controlada de tramas](Controlled-Frame-Generation-and-Synchronization-Reliability)
+- [Avaliação do desempenho dos equalizadores](Channel-Equalization-Performance)
+- [Seleção dinâmica do equalizador](Runtime-Equalizer-Selection)
+- [Resultados experimentais do recetor final](Final-Receiver-Results)

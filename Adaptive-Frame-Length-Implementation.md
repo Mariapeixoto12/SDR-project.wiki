@@ -1,7 +1,6 @@
-
 ## 1. Motivação
 
-A implementação original do WiFi Sync Short utiliza um limite máximo fixo de encaminhamento de 43 200 amostras.
+A implementação original do WiFi Sync Short utiliza um limite máximo fixo de encaminhamento de 43 200 amostras após a deteção de uma trama.
 
 No caso de tramas mais curtas, este limite pode resultar no encaminhamento de amostras desnecessárias para os blocos seguintes do recetor.
 
@@ -19,7 +18,7 @@ Desenvolvemos uma versão experimental do WiFi Sync Short através de um bloco E
 
 Implementámos também um bloco Frame Length Calculator, responsável por obter a informação relativa ao comprimento e à codificação da trama a partir do campo SIGNAL descodificado.
 
-Esta informação é posteriormente enviada ao bloco de sincronização através de um mecanismo de feedback.
+Esta informação é posteriormente enviada ao bloco de sincronização através de um mecanismo de feedback assíncrono.
 
 ## 3. Cálculo do comprimento das tramas
 
@@ -31,12 +30,12 @@ $$
 
 Em que:
 
-- `LENGTH` corresponde ao comprimento do PSDU, em bytes.
+- `LENGTH` corresponde ao comprimento da PSDU, em bytes.
 - `N_DBPS` corresponde ao número de bits de dados por símbolo OFDM.
 - 16 corresponde ao número de bits do campo SERVICE.
 - 6 corresponde ao número de bits TAIL.
 
-Considerando uma frequência de amostragem de 20 MHz, o número esperado de amostras do PPDU é dado por:
+Considerando uma frequência de amostragem de 20 MHz, o número esperado de amostras do PPDU, sem considerar amostras adicionais entre tramas, é dado por:
 
 $$
 N_{SAMPLES}=400+80\times N_{SYM}
@@ -66,6 +65,8 @@ Em que:
 - `N_expected` corresponde ao comprimento esperado da trama.
 - `N_margin` corresponde à margem de segurança.
 
+A margem de segurança permite considerar amostras adicionais necessárias ao funcionamento da cadeia de sincronização e descodificação, uma vez que o comprimento teórico do PPDU não corresponde necessariamente ao número de amostras que o WiFi Sync Short precisa de encaminhar.
+
 Durante os testes, considerámos duas margens de segurança:
 
 | Parâmetro | Valor |
@@ -93,7 +94,7 @@ As gravações utilizadas contêm 20 tramas, cada uma com um payload de aplicaç
 Considerámos duas configurações de modulação e codificação:
 
 | Modulação | Taxa de codificação |
-|---|---:|
+|---|---|
 | BPSK | 1/2 |
 | 64-QAM | 3/4 |
 
@@ -106,9 +107,8 @@ Para cada configuração, avaliámos:
 
 Os principais parâmetros analisados foram o número de tramas MAC válidas, o número de amostras encaminhadas e o tempo de execução.
 
-Os resultados encontram-se disponíveis na página:
-
-- [Resultados experimentais](https://github.com/Mariapeixoto12/SDR-project/wiki/Adaptive-Frame-Length-Results)
+- [Geração controlada das gravações](Controlled-Frame-Generation-and-Synchronization-Reliability)
+- [Resultados experimentais](Adaptive-Frame-Length-Results)
 
 ## 6. Limitações da implementação
 
@@ -121,6 +121,8 @@ Esta abordagem apresenta limitações na receção de tráfego Wi-Fi real, uma v
 Um limite de encaminhamento incorretamente estimado pode provocar a interrupção prematura do encaminhamento das amostras e comprometer a descodificação da trama.
 
 Além disso, a redução do número de amostras encaminhadas não demonstra, por si só, uma redução da utilização do CPU ou do tempo de execução do recetor.
+
+A substituição do bloco original, implementado em C++, por um Embedded Python Block introduz também diferenças na implementação que devem ser consideradas numa eventual comparação do desempenho computacional.
 
 ## 7. Decisão de integração no recetor final
 
@@ -145,3 +147,7 @@ Os circuitos GNU Radio, os respetivos códigos Python e os ficheiros CSV encontr
 Todas as imagens registadas durante o desenvolvimento e a avaliação experimental, incluindo as diferentes configurações e os testes em que não foi possível descodificar todas as tramas, encontram-se disponíveis na seguinte pasta:
 
 - [Imagens dos testes experimentais](https://github.com/Mariapeixoto12/SDR-project/tree/main/prints/dynamic_frame)
+
+---
+
+[Consultar os resultados experimentais](Adaptive-Frame-Length-Results)

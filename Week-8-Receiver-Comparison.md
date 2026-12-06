@@ -1,4 +1,3 @@
-# Week 8 - Receiver Performance Comparison
 
 ## Objetivo
 

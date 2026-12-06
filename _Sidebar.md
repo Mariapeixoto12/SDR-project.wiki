@@ -11,6 +11,8 @@
 - [Week 6 - SIGNAL Field Processing](Week-6)
 - [Week 7 - MAC Frame Decoding](Week-7)
 - [Week 8 - ADALM-Pluto Interoperability](Week-8)
+  - [Upgraded Receiver](Week-8-Upgraded-Receiver)
+  - [Optimized Receiver](Week-8-Optimized-Receiver)
 
 ### Receiver Enhancements
 

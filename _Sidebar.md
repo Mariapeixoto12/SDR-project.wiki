@@ -35,6 +35,3 @@
   - [Implementation and Configuration](Final-Receiver-Implementation)
   - [Experimental Results](Final-Receiver-Results)
 
-### Referências
-
-- [Referências bibliográficas](References)

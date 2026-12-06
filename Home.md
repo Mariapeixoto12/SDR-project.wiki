@@ -5,41 +5,38 @@
 
 ## Overview
 
-This wiki provides the technical documentation of the IEEE 802.11 OFDM receiver developed using GNU Radio and Software Defined Radio (SDR).
+This wiki documents the development, implementation and experimental evaluation of an IEEE 802.11 OFDM receiver using GNU Radio and ADALM-Pluto.
 
-It documents the progressive development of the receiver, its adaptation to real-world wireless communications using the ADALM-Pluto, and the subsequent implementation and experimental evaluation of receiver enhancements.
+## 1. Receiver Development
 
-## Documentation
+Progressive development of the IEEE 802.11 OFDM receiver throughout eight weekly stages.
 
-### 1. Receiver Development
+- [[Week 1 - Frame Detection]]
+- [[Week 2]]
+- [[Week 3]]
+- [[Week 4]]
+- [[Week 5]]
+- [[Week 6]]
+- [[Week 7]]
+- [[Week 8 - Interoperability]]
 
-Progressive implementation of the IEEE 802.11 OFDM receiver throughout Weeks 1–7.
+## 2. Receiver Enhancements
 
-- [Receiver Development](Receiver-Development)
+Implementation and experimental evaluation of improvements to the original receiver.
 
-### 2. ADALM-Pluto Interoperability
+- [[Channel Equalization Performance]]
+- [[Controlled Frame Generation and Synchronization Reliability]]
+- [[Adaptive Frame Length Processing]]
+- [[Runtime Equalizer Selection]]
 
-Adaptation and experimental validation of the receiver using real Wi-Fi signals.
+## 3. Final Receiver
 
-- [Week 8 – ADALM-Pluto Interoperability](Week-8-ADALM-Pluto-Interoperability)
+- [[Final Receiver - Implementation and Validation]]
 
-### 3. Receiver Enhancements
+## 4. References
 
-Implementation and evaluation of improvements to the original receiver.
-
-- [Receiver Enhancements](Receiver-Enhancements)
-
-### 4. Final Receiver
-
-Integration of the implemented enhancements and experimental validation of the final receiver.
-
-- [Final Receiver – Implementation and Validation](Final-Receiver-Implementation-and-Validation)
-
-### 5. References
-
-- [References](References)
+- [[References]]
 
 ## Project Repository
 
-The source code, GNU Radio flowgraphs and execution instructions are available in the [GitHub repository](https://github.com/Mariapeixoto12/SDR-project).
-
+[SDR-project](https://github.com/Mariapeixoto12/SDR-project)

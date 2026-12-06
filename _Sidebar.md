@@ -13,6 +13,7 @@
 - [Week 8 - ADALM-Pluto Interoperability](Week-8)
   - [Upgraded Receiver](Week-8-Upgraded-Receiver)
   - [Optimized Receiver](Week-8-Optimized-Receiver)
+  - [Receiver Performance Comparison](Week-8-Receiver-Comparison)
 
 
 ### Melhoramentos do recetor
@@ -33,7 +34,7 @@
 - [Consecutive Frame Detection](Consecutive-Frame-Detection)
   - [Implementation](Consecutive-Frame-Detection-Implementation)
   - [Experimental Results](Consecutive-Frame-Detection-Results)
-  - [Receiver Performance Comparison](Week-8-Receiver-Comparison)
+  
 
 ### Recetor final
 

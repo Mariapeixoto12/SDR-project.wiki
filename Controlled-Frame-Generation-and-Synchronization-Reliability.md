@@ -1,4 +1,3 @@
-# Controlled Frame Generation and Synchronization Reliability
 
 This enhancement focuses on controlled IEEE 802.11 OFDM frame generation and the improvement of receiver synchronization.
 

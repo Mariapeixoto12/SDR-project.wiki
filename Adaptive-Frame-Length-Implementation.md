@@ -142,15 +142,6 @@ Os circuitos GNU Radio, os respetivos códigos Python e os ficheiros CSV encontr
 
 - [Código-fonte e dados experimentais](https://github.com/Mariapeixoto12/SDR-project/tree/main/enhancements/adaptive_frame_length)
 
-Para reproduzir as experiências:
-
-1. Abrir o ficheiro `dynamic_frame.grc` no GNU Radio.
-2. Configurar o File Source com a gravação BPSK ou 64-QAM pretendida.
-3. Selecionar o limite máximo de encaminhamento.
-4. Ativar ou desativar o parâmetro Dynamic Enabled.
-5. Configurar a margem de segurança.
-6. Gerar o código Python (F5) e executar o circuito (F6).
-
 ## 9. Imagens experimentais
 
 Todas as imagens registadas durante o desenvolvimento e a avaliação experimental, incluindo as diferentes configurações e os testes em que não foi possível descodificar todas as tramas, encontram-se disponíveis na seguinte pasta:

@@ -1,4 +1,3 @@
-
 ## 1. Objetivo
 
 O objetivo deste melhoramento consistiu em validar o funcionamento do recetor IEEE 802.11 OFDM utilizando gravações controladas, com um número conhecido de tramas transmitidas e diferentes modulações.
@@ -89,12 +88,14 @@ Durante os primeiros testes, observámos que os blocos Moving Average originavam
 
 Inicialmente, alterámos o parâmetro Max Iter de 4096 para 48. Esta alteração melhorou os resultados obtidos com o equalizador LS, mas continuámos a observar deteções adicionais num teste com LMS.
 
+Como o equalizador se encontra numa etapa posterior à sincronização, a alteração do equalizador não explica diretamente as diferenças observadas no número de tags de sincronização.
+
 Decidimos, assim, substituir os dois blocos Moving Average por filtros FIR, configurados da seguinte forma:
 
 | Parâmetro | Valor |
 |---|---|
 | Decimation | 1 |
-| Taps | [1.0] * nwin |
+| Taps | `[1.0] * nwin` |
 | Número de coeficientes | 48 |
 
 Esta implementação permite realizar a mesma soma sobre uma janela retangular de 48 amostras, sem recorrer à atualização recursiva da soma móvel.
@@ -103,7 +104,9 @@ Esta implementação permite realizar a mesma soma sobre uma janela retangular d
 
 *Figura 1 - Implementação da sincronização através de filtros FIR, com os blocos Moving Average desativados.*
 
-Os resultados observados sugerem que o problema poderá estar relacionado com questões numéricas ou com a implementação da soma móvel. No entanto, não foi possível identificar inequivocamente a sua causa.
+Os resultados observados motivaram uma análise mais detalhada da estabilidade numérica dos blocos Moving Average. Nos ensaios apresentados em [Receiver Performance Comparison](Week-8-Receiver-Comparison), identificámos erros de arredondamento acumulados nas somas de potência, que originavam valores indefinidos na normalização da autocorrelação.
+
+A substituição por filtros FIR permitiu eliminar os valores indefinidos nos ensaios realizados, mantendo a normalização simétrica da autocorrelação.
 
 ### Ficheiros associados
 
@@ -155,4 +158,4 @@ O gerador controlado de tramas, as gravações e o circuito utilizado nestes tes
 
 ## Resultados experimentais
 
-[Consultar os resultados experimentais](https://github.com/Mariapeixoto12/SDR-project/wiki/Frame-Generation-and-Synchronization-Results)
+[Consultar os resultados experimentais](Frame-Generation-and-Synchronization-Results)

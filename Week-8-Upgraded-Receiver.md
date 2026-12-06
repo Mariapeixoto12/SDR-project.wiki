@@ -4,7 +4,7 @@
 
 Nesta fase, adaptámos o recetor desenvolvido nas semanas anteriores para receber sinais Wi-Fi reais através do ADALM-Pluto.
 
-O principal objetivo foi validar a interoperabilidade do recetor com sinais Wi-Fi pelo ar e facilitar a monitorização das tramas descodificadas através de um contador automático de tramas MAC válidas.
+O principal objetivo foi validar a interoperabilidade do recetor com sinais Wi-Fi pelo ar e facilitar a monitorização da receção através de um contador automático de tramas MAC válidas.
 
 ## Circuito
 
@@ -18,9 +18,13 @@ O principal objetivo foi validar a interoperabilidade do recetor com sinais Wi-F
 
 ## Alterações introduzidas
 
-Nesta versão, substituímos o `File Source` pelo `PlutoSDR Source`, removemos o `Throttle` e ajustámos a frequência central para o canal Wi-Fi utilizado.
+Nesta versão, substituímos o `File Source` pelo `PlutoSDR Source` e removemos o `Throttle`, uma vez que a aquisição das amostras passou a ser controlada pelo próprio dispositivo SDR.
 
-Mantivemos a cadeia principal de sincronização e descodificação, acrescentando um bloco programável `MAC Frame Counter`, que permite contabilizar automaticamente as tramas MAC válidas recebidas.
+Ajustámos também a frequência central nos blocos PlutoSDR Source e WiFi Frame Equalizer, de acordo com o canal Wi-Fi utilizado.
+
+Mantivemos a cadeia principal de sincronização e descodificação, acrescentando um bloco programável `MAC Frame Counter`, ligado à saída do WiFi Decode MAC.
+
+Este bloco permite contabilizar automaticamente as tramas que passaram na verificação do CRC.
 
 ## Configuração experimental
 
@@ -34,7 +38,7 @@ netsh wlan show interfaces
 
 *Figura 2 - Identificação dos parâmetros da rede Wi-Fi utilizada nos ensaios.*
 
-A rede utilizada operava no canal 6 da banda de 2.4 GHz, correspondente a uma frequência central de 2437 MHz.
+A rede utilizada operava no canal 6 da banda de 2,4 GHz, correspondente a uma frequência central de 2437 MHz.
 
 Os principais parâmetros utilizados foram:
 
@@ -43,49 +47,53 @@ Os principais parâmetros utilizados foram:
 | Fonte | ADALM-Pluto |
 | Frequência central | 2437 MHz |
 | Canal Wi-Fi | 6 |
-| Sample Rate | 20 MS/s |
+| Sample Rate configurado | 20 MS/s |
 | RF Bandwidth | 20 MHz |
 | Buffer Size | 32768 |
-| NWin | 48 |
-| Threshold | 0.8 |
-| Min Plateau | 16 |
-| Sync Length | 320 |
-| Delay | 320 |
+| NWin | 48 amostras |
+| Threshold | 0,8 |
+| Min Plateau | 16 amostras |
+| Sync Length | 320 amostras |
+| Input Delay do Sync Long | 320 amostras |
 | Equalizador | LS |
 
 ## Validação experimental
 
-Durante os testes, verificámos que o recetor conseguia receber e descodificar tramas Wi-Fi reais.
-
-Para facilitar a monitorização da receção, utilizámos o bloco `MAC Frame Counter`, que apresenta no terminal o número acumulado de tramas válidas.
+Durante os testes, conseguimos receber e descodificar tramas Wi-Fi reais através do ADALM-Pluto.
 
 ![MAC Frame Counter](https://raw.githubusercontent.com/Mariapeixoto12/SDR-project/main/prints/week8/upgraded/mac_counter.png)
 
 *Figura 3 - Contagem automática de tramas MAC válidas durante a execução.*
 
-Esta funcionalidade tornou a análise mais simples, uma vez que deixou de ser necessário acompanhar manualmente toda a informação apresentada pelo `Message Debug`.
+A utilização do MAC Frame Counter facilitou a monitorização da receção, uma vez que deixou de ser necessário acompanhar individualmente as mensagens apresentadas pelo Message Debug.
 
 ## Exemplo de trama descodificada
 
-Através do `Message Debug`, conseguimos identificar uma trama do tipo **Control** e subtipo **Block ACK**.
+Através do Message Debug, conseguimos identificar uma trama do tipo **Control** e subtipo **Block ACK**.
 
 ![Block ACK](https://raw.githubusercontent.com/Mariapeixoto12/SDR-project/main/prints/week8/upgraded/block_ack.png)
 
 *Figura 4 - Exemplo de trama Block ACK descodificada.*
 
-Esta observação confirmou que o recetor estava a funcionar corretamente e a descodificar tramas MAC válidas a partir de sinais recebidos pelo ar.
+As tramas Block ACK são utilizadas no IEEE 802.11 para confirmar a receção de um conjunto de tramas, reduzindo a necessidade de confirmações individuais.
+
+A identificação deste subtipo permitiu validar não só a descodificação da trama, mas também a interpretação da informação presente no cabeçalho MAC.
 
 ## Observações
 
-Apesar do funcionamento correto do recetor, verificámos que a utilização simultânea do `Message Debug` e dos blocos de visualização tornava a execução mais pesada.
+Durante a execução, observámos a ocorrência de overflows, indicando que o sistema não conseguia processar continuamente todas as amostras adquiridas.
 
-Além disso, o `MAC Frame Counter` nesta versão apenas contabilizava tramas válidas, não apresentando ainda estatísticas detalhadas como SNR, CFO ou distribuição das modulações.
+Verificámos também que a utilização simultânea do Message Debug e dos blocos de visualização aumentava a carga de processamento.
+
+Além disso, nesta versão, o MAC Frame Counter apenas contabilizava tramas válidas, não apresentando ainda estatísticas detalhadas relativas ao SNR, CFO ou distribuição das modulações.
+
+Como não controlámos o número total de tramas transmitidas, não foi possível calcular o PDR.
 
 ## Conclusão
 
-Conseguimos validar a receção de sinais Wi-Fi reais com o ADALM-Pluto e confirmar o funcionamento do recetor em ambiente real.
+Conseguimos validar a receção e descodificação de sinais Wi-Fi reais através do ADALM-Pluto, bem como automatizar a contagem das tramas MAC válidas.
 
-Esta versão serviu de base para a versão seguinte, **Optimized**, onde melhorámos a eficiência do recetor e automatizámos a análise dos resultados.
+As limitações observadas durante a execução motivaram o desenvolvimento da versão seguinte, na qual procurámos reduzir a carga de processamento, melhorar a monitorização da receção e automatizar a análise dos resultados.
 
 [Week 8 - Optimized Receiver](https://github.com/Mariapeixoto12/SDR-project/wiki/Week-8-Optimized-Receiver)
 
